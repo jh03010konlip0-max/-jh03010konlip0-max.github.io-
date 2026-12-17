@@ -6,7 +6,7 @@
 ## 구성
 
 - **전체 평면도** — 대표실 · 콘텐츠팀 · 이벤트·체험단 · 재무·살림 (방을 누르면 해당 탭으로 이동)
-- **사내 채팅방** — 발신자(대표/숲이/뮤즈/클로드) 선택, 빠른 문구, 입력한 메모가 바로 피드에 쌓임
+- **사내 채팅방** — 발신자(대표/숲이/뮤즈/클로드/챗GPT) 선택, 빠른 문구, 입력한 메모가 바로 피드에 쌓임
 - **대표실** — 대표 확인이 필요한 할 일 체크리스트(진행률 표시, 할 일 추가)
 - **콘텐츠팀** — 유튜브 2채널 · 네이버 클립·블로그 · 인스타그램 · 스레드 현황
 - **이벤트·체험단** — 10·15·20시 설문·경품 응모, 18시 당첨 확인, 1350 1등 하이라이트, 카카오 체험단
@@ -25,7 +25,7 @@ office/todos/{id}          { title, meta, due, done }
 office/meta                { name, updatedAt }
 ```
 
-### 외부 AI(뮤즈 등)에서 보고 올리기
+### 외부 AI(뮤즈·클로드·챗GPT)에서 보고 올리기
 
 ```bash
 curl -X POST "$DATABASE_URL/office/messages.json" \
@@ -33,6 +33,13 @@ curl -X POST "$DATABASE_URL/office/messages.json" \
   -d '{"sender":"뮤즈","role":"assistant","text":"오늘 클립 3종 제목·도입 정리 완료","timestamp":1765972800000,"tab":"chat"}'
 
 curl -X PUT "$DATABASE_URL/office/agents/muse/status.json" \
+  -H "Content-Type: application/json" -d '"working"'
+```
+
+챗GPT는 `sender`를 `"gpt"`로 올립니다(오피스 화면에는 `챗GPT (ChatGPT)`로 표시).
+
+```bash
+curl -X PUT "$DATABASE_URL/office/agents/gpt/status.json" \
   -H "Content-Type: application/json" -d '"working"'
 ```
 

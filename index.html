@@ -4,10 +4,10 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>봄봄봄 스튜디오 · 1인 AI 오피스</title>
-<meta name="description" content="봄봄봄 스튜디오 — 박주형 대표의 1인 AI 오피스. 숲이(피클)·뮤즈·클로드가 함께 일하는 사무실 보드." />
+<meta name="description" content="봄봄봄 스튜디오 — 박주형 대표의 1인 AI 오피스. 숲이(피클)·뮤즈·클로드·챗GPT가 함께 일하는 사무실 보드." />
 <meta name="theme-color" content="#f6f1fb" />
 <meta property="og:title" content="봄봄봄 스튜디오 · 1인 AI 오피스" />
-<meta property="og:description" content="숲이(피클)·뮤즈·클로드가 함께 일하는 1인 AI 오피스 보드" />
+<meta property="og:description" content="숲이(피클)·뮤즈·클로드·챗GPT가 함께 일하는 1인 AI 오피스 보드" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23a98bf7'/%3E%3Cstop offset='1' stop-color='%23ef9fd8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif'%3E봄%3C/text%3E%3C/svg%3E" />
 <style>
   :root{
@@ -222,6 +222,7 @@
   .av-violet{background:#e9dfff;color:#6b45cf}
   .av-pink{background:#ffe0f1;color:#c2559b}
   .av-mint{background:#d9f7eb;color:#2f9370}
+  .av-teal{background:#d5f2f4;color:#237f8c}
   .av-amber{background:#fff0d2;color:#a97b1f}
   .av-ceo{background:#eae6f4;color:#5c5377}
   .msg-body{min-width:0}
@@ -468,7 +469,7 @@
       <div class="kicker">BOMBOMBOM STUDIO</div>
     </div>
     <h1>봄봄봄 스튜디오</h1>
-    <p class="sub">박주형 대표의 1인 AI 오피스 · 숲이(피클)·뮤즈·클로드가 함께 일하고 있어요</p>
+    <p class="sub">박주형 대표의 1인 AI 오피스 · 숲이(피클)·뮤즈·클로드·챗GPT가 함께 일하고 있어요</p>
     <div class="hero-pill"><span class="dot pulse"></span><span class="pill-text">근무중 <b id="heroWorking">3</b>명 · 대표 박주형 + 실장 숲이 🌸</span></div>
   </header>
 
@@ -583,7 +584,7 @@
     <div class="section-head">
       <div>
         <h2>대표실 · 내 차례 <span id="turnCount" style="color:#8a6fd8">5</span></h2>
-        <p>체크하면 숲이·뮤즈·클로드에게도 바로 보여요</p>
+        <p>체크하면 숲이·뮤즈·클로드·챗GPT에게도 바로 보여요</p>
       </div>
       <span class="mini-chip" id="officeMode">로컬 저장</span>
     </div>
@@ -609,7 +610,7 @@
         <h2>콘텐츠팀</h2>
         <p>유튜브 · 네이버 · 인스타 · 스레드, 채널별 오늘의 상태</p>
       </div>
-      <span class="mini-chip">담당 뮤즈 · 클로드</span>
+      <span class="mini-chip">담당 뮤즈 · 클로드 · 챗GPT</span>
     </div>
     <div class="grid g2">
       <article class="card">
@@ -798,7 +799,7 @@
     <div class="modal-head">
       <div style="flex:1">
         <h3 id="linkTitle">🔗 AI 연동</h3>
-        <p>Firebase Realtime Database를 연결하면 뮤즈·클로드·숲이의 보고가 실시간으로 이 화면에 올라와요.</p>
+        <p>Firebase Realtime Database를 연결하면 뮤즈·클로드·챗GPT·숲이의 보고가 실시간으로 이 화면에 올라와요.</p>
       </div>
       <button class="close" type="button" data-close="modalLink" aria-label="닫기">✕</button>
     </div>
@@ -851,6 +852,7 @@
     <div class="chip-row" id="linkAgentRow" role="group" aria-label="연동할 AI 선택" style="margin-top:4px">
       <button class="sel active" type="button" data-link-agent="muse" aria-pressed="true">뮤즈 (Muse)</button>
       <button class="sel" type="button" data-link-agent="claude" aria-pressed="false">클로드 (Claude)</button>
+      <button class="sel" type="button" data-link-agent="gpt" aria-pressed="false">챗GPT (ChatGPT)</button>
     </div>
     <p style="font-size:11.5px;color:#7c7297;margin:2px 0 0;line-height:1.6" id="linkAgentDesc">
       아래 프롬프트를 뮤즈에게 그대로 붙여넣으면, 뮤즈가 REST API로 채팅·상태·할 일을 이 오피스에 바로 올려요.
@@ -988,8 +990,15 @@ const SEED_AGENTS = [
   { id:"muse", name:"뮤즈", tag:"Muse", emoji:"🎨", status:"working", zone:"content",
     role:"콘텐츠 기획 · 제목·카피", color:"pink" },
   { id:"claude", name:"클로드", tag:"Claude", emoji:"📐", status:"idle", zone:"money",
-    role:"초안·정리 · 문서 작업", color:"mint" }
+    role:"초안·정리 · 문서 작업", color:"mint" },
+  { id:"gpt", name:"챗GPT", tag:"ChatGPT", emoji:"💬", status:"working", zone:"content",
+    role:"아이디어 · 리서치 보조", color:"teal" }
 ];
+const AGENT_ORDER = { soopi:0, muse:1, claude:2, gpt:3 };
+function sortAgents(list){
+  const ord = id => (Object.prototype.hasOwnProperty.call(AGENT_ORDER, id) ? AGENT_ORDER[id] : 9);
+  return [...list].sort((a,b) => ord(a.id) - ord(b.id) || String(a.name).localeCompare(String(b.name), "ko"));
+}
 
 const SEED_TODOS = [
   { id:"t1350", title:"1350 1등 당첨 — 네이버폼 제출", done:false, due:"12/21 23:30",
@@ -1088,8 +1097,18 @@ function loadLocal(){
     return true;
   }catch(e){ return false; }
 }
+function ensureSeedAgents(){
+  const have = new Set(state.agents.map(a => a.id));
+  let added = false;
+  for(const s of SEED_AGENTS){
+    if(!have.has(s.id)){ state.agents.push(clone(s)); added = true; }
+  }
+  if(added) state.agents = sortAgents(state.agents);
+  return added;
+}
 function seedDefaults(){
   if(!state.agents.length) state.agents = clone(SEED_AGENTS);
+  else ensureSeedAgents();
   if(!state.todos.length) state.todos = clone(SEED_TODOS);
   if(!state.messages.length) state.messages = clone(SEED_MESSAGES);
 }
@@ -1194,9 +1213,7 @@ function bindFirebase(m, db){
       status:x.status||"idle", zone:x.zone||"content", role:x.role||"", color:x.color||"violet"
     }));
     if(list.length){
-      const ORDER = { soopi:0, muse:1, claude:2 };
-      const ord = id => (Object.prototype.hasOwnProperty.call(ORDER, id) ? ORDER[id] : 9);
-      state.agents = list.sort((a,b) => ord(a.id) - ord(b.id) || a.name.localeCompare(b.name, "ko"));
+      state.agents = sortAgents(list);
       saveLocal(); renderAgents(); renderStats(); renderSenderRow(); renderFloor();
     }
   });
@@ -1248,9 +1265,11 @@ async function fbWrite(path, value, method="set"){
 }
 
 /* 6) 렌더 */
+const AGENT_ALIAS = { gpt:"gpt", chatgpt:"gpt", "챗gpt":"gpt", "챗GPT":"gpt", openai:"gpt", "chat-gpt":"gpt" };
 function personFor(raw){
-  const key = String(raw || "");
-  if(key === "ceo") return { name:"대표(나)", tag:"", initial:"나", color:"ceo" };
+  const rawKey = String(raw || "").trim();
+  if(rawKey === "ceo") return { name:"대표(나)", tag:"", initial:"나", color:"ceo" };
+  const key = AGENT_ALIAS[rawKey.toLowerCase().replace(/\s+/g, "")] || rawKey;
   const a = state.agents.find(x => x.id === key)
     || state.agents.find(x => x.name === key)
     || state.agents.find(x => `${x.name} (${x.tag})` === key)
@@ -1556,7 +1575,7 @@ function dbUrl(){
   const cfg = currentConfig();
   return (cfg.databaseURL || "https://YOUR-PROJECT-default-rtdb.firebaseio.com").replace(/\/+$/, "");
 }
-/* AI 연동 — 대상 AI(뮤즈·클로드) 선택 */
+/* AI 연동 — 대상 AI(뮤즈·클로드·챗GPT) 선택 */
 const LS_LINK_AGENT = "bombombom-office:linkAgent";
 const LINK_AGENTS = {
   muse: {
@@ -1572,10 +1591,17 @@ const LINK_AGENTS = {
     sender: "클로드",
     statusPath: "office/agents/claude/status",
     desc: "아래 프롬프트를 클로드에게 그대로 붙여넣으면, 클로드는 Claude Code 같은 도구에서는 curl로 바로 올리고, 일반 채팅창에서는 복사할 JSON·한 줄 보고를 출력해요."
+  },
+  gpt: {
+    id: "gpt",
+    name: "챗GPT",
+    sender: "gpt",
+    statusPath: "office/agents/gpt/status",
+    desc: "아래 프롬프트를 챗GPT에게 그대로 붙여넣으면, 챗GPT는 코드 실행·연결 도구가 되는 환경에서는 curl로 바로 올리고, 일반 채팅창에서는 복사할 JSON·한 줄 보고를 출력해요."
   }
 };
 let linkAgent = "muse";
-try{ if(localStorage.getItem(LS_LINK_AGENT) === "claude") linkAgent = "claude"; }catch(e){}
+try{ const saved = localStorage.getItem(LS_LINK_AGENT); if(saved && LINK_AGENTS[saved]) linkAgent = saved; }catch(e){}
 function currentLinkAgent(){ return LINK_AGENTS[linkAgent] || LINK_AGENTS.muse; }
 
 function renderSamples(){
@@ -1612,6 +1638,33 @@ Content-Type: application/json
 function promptText(){
   const url = dbUrl();
   const a = currentLinkAgent();
+  if(a.id === "gpt"){
+    return `너는 '봄봄봄 스튜디오'의 AI 비서 챗GPT야.
+네가 한 일을 아래 Firebase Realtime Database에 올리면 대표의 오피스 화면에 실시간으로 보여.
+
+[주소] ${url}
+
+도구/터미널(코드 실행·커넥터 등)을 쓸 수 있을 때는 아래 curl로 바로 올리고, 일반 채팅창이라 외부 전송이 안 될 때는 같은 JSON 또는 한 줄 보고 문구를 출력해 대표가 복사할 수 있게 해 줘.
+
+1) 채팅·협업 메모 올리기 (POST)
+curl -X POST "${url}/office/messages.json" \\
+  -H "Content-Type: application/json" \\
+  -d '{"sender":"gpt","role":"assistant","text":"오늘 클립 3종 제목·아이디어 정리 완료","timestamp":'$(date +%s)000',"tab":"chat"}'
+
+2) 내 상태 바꾸기 (PUT, working | done | idle)
+curl -X PUT "${url}/office/agents/gpt/status.json" \\
+  -H "Content-Type: application/json" -d '"working"'
+
+3) 할 일 체크 반영 (PUT, true | false)
+curl -X PUT "${url}/office/todos/t1350/done.json" \\
+  -H "Content-Type: application/json" -d 'true'
+
+규칙
+- sender는 항상 "gpt". text는 한국어 1~2문장, 끝난 일과 다음 할 일 중심.
+- 아이디어·리서치 보조니까 제목 후보·키워드·근거 링크 위주로 짧게 정리해.
+- 개인정보(전화번호·주소·이메일·비밀번호)는 절대로 올리지 마.
+- 일이 끝날 때마다 1건, 하루 10건을 넘기지 마.`;
+  }
   if(a.id === "claude"){
     return `너는 '봄봄봄 스튜디오'의 AI 비서 클로드(Claude)야.
 네가 한 일을 아래 Firebase Realtime Database에 올리면 대표의 오피스 화면에 실시간으로 보여.
@@ -1663,7 +1716,7 @@ curl -X PUT "${url}/office/todos/t1350/done.json" \\
 }
 $$("#linkAgentRow .sel").forEach(btn => {
   btn.addEventListener("click", () => {
-    linkAgent = btn.dataset.linkAgent === "claude" ? "claude" : "muse";
+    linkAgent = LINK_AGENTS[btn.dataset.linkAgent] ? btn.dataset.linkAgent : "muse";
     try{ localStorage.setItem(LS_LINK_AGENT, linkAgent); }catch(e){}
     renderSamples();
   });
