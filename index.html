@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>봄봄봄 스튜디오 · 1인 AI 오피스</title>
+<meta name="description" content="봄봄봄 스튜디오 — 박주형 대표의 1인 AI 오피스. 숲이(피클)·뮤즈·클로드가 함께 일하는 사무실 보드." />
+<meta name="theme-color" content="#f6f1fb" />
+<meta property="og:title" content="봄봄봄 스튜디오 · 1인 AI 오피스" />
+<meta property="og:description" content="숲이(피클)·뮤즈·클로드가 함께 일하는 1인 AI 오피스 보드" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23a98bf7'/%3E%3Cstop offset='1' stop-color='%23ef9fd8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif'%3E봄%3C/text%3E%3C/svg%3E" />
+<style>
+  :root{
+    --bg:#f6f1fb;
+    --ink:#3a3350;
+    --ink2:#6f6788;
+    --ink3:#a099b4;
+    --violet:#8f74f0;
+    --violet-deep:#6f52d9;
+    --pink:#ef9fd8;
+    --mint:#5fcfa9;
+    --amber:#eab95f;
+    --line:rgba(122,101,176,.14);
+    --line-strong:rgba(122,101,176,.22);
+    --card:rgba(255,255,255,.74);
+    --shadow:0 24px 50px -34px rgba(88,62,150,.55);
+    --radius:26px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',system-ui,'Segoe UI',Roboto,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+    padding:26px 16px 60px;
+    overflow-x:hidden;
+    position:relative;
+  }
+  body::before,body::after{
+    content:'';position:fixed;z-index:0;border-radius:50%;filter:blur(60px);pointer-events:none;
+  }
+  body::before{
+    width:520px;height:520px;top:-220px;right:-140px;
+    background:radial-gradient(circle at 40% 40%,rgba(255,190,228,.55),rgba(255,190,228,0) 70%);
+  }
+  body::after{
+    width:560px;height:560px;bottom:-260px;left:-180px;
+    background:radial-gradient(circle at 55% 45%,rgba(197,178,255,.5),rgba(197,178,255,0) 70%);
+  }
+  .shell{position:relative;z-index:1;max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;border-radius:30px;padding:26px 26px 24px;
+    border:1px solid rgba(255,255,255,.9);
+    background:
+      radial-gradient(120% 150% at 0% 0%,#ffffff 0%,rgba(255,255,255,0) 55%),
+      radial-gradient(90% 130% at 100% 0%,rgba(255,201,232,.8),rgba(255,201,232,0) 62%),
+      radial-gradient(100% 130% at 78% 110%,rgba(205,188,255,.7),rgba(205,188,255,0) 66%),
+      linear-gradient(135deg,#fdfbff 0%,#f8f1fd 55%,#fdeef7 100%);
+    box-shadow:var(--shadow);
+  }
+  .hero::after{
+    content:'';position:absolute;right:-40px;top:-60px;width:220px;height:220px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.85),rgba(255,255,255,0) 70%);
+  }
+  .hero-top{display:flex;align-items:center;gap:11px;margin-bottom:10px}
+  .logo{
+    width:46px;height:46px;border-radius:15px;display:grid;place-items:center;flex:none;
+    background:linear-gradient(150deg,#ffffff,#f3e8ff);
+    border:1px solid rgba(255,255,255,.95);
+    box-shadow:0 10px 20px -14px rgba(120,80,190,.7);
+    color:#8b63e6;font-weight:800;font-size:20px;letter-spacing:-.04em;
+  }
+  .kicker{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:#9b8fc0;font-weight:700}
+  .hero h1{
+    margin:6px 0 6px;font-size:clamp(30px,6.2vw,42px);line-height:1.12;letter-spacing:-.035em;font-weight:800;
+    color:#453b63;
+  }
+  .hero .sub{margin:0;font-size:13.5px;color:#7d7398;max-width:640px}
+  .hero-pill{
+    display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:8px 14px;border-radius:999px;
+    background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.95);
+    box-shadow:0 8px 18px -14px rgba(110,80,175,.6);font-size:12px;color:#5f5578;font-weight:600;
+  }
+  .hero-pill b{color:#6b4fd0;font-weight:800}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 3px rgba(95,207,169,.18);flex:none}
+  .dot.pulse{animation:pulse 2.4s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(95,207,169,.18)}50%{box-shadow:0 0 0 6px rgba(95,207,169,.05)}}
+
+  /* ---------- glass panel ---------- */
+  .glass{
+    border-radius:var(--radius);border:1px solid rgba(255,255,255,.92);
+    background:var(--card);
+    backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+    box-shadow:var(--shadow);
+  }
+  .panel{padding:20px 20px 18px}
+  .panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .panel-head h2{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.02em;color:#413a5b}
+  .panel-head h2 span{color:var(--violet-deep)}
+  .head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;border-radius:999px;border:1px solid var(--line-strong);
+    background:rgba(255,255,255,.85);color:#5c5377;font-size:12px;font-weight:700;
+    padding:7px 12px;cursor:pointer;font-family:inherit;transition:transform .15s ease,box-shadow .2s ease,background .2s ease;
+    white-space:nowrap;
+  }
+  .chip:hover{transform:translateY(-1px);box-shadow:0 10px 20px -16px rgba(100,70,170,.9)}
+  .chip.pink{background:linear-gradient(135deg,rgba(255,232,246,.95),rgba(250,220,240,.9));border-color:rgba(238,159,216,.45);color:#a2487f}
+  .chip.ghost{background:rgba(255,255,255,.7)}
+  .badge{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;letter-spacing:-.01em}
+  .badge.local{background:#efeaf8;color:#7a6f96}
+  .badge.live{background:rgba(95,207,169,.16);color:#2c8f6d;box-shadow:inset 0 0 0 1px rgba(95,207,169,.28)}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:14px}
+  .stat{
+    background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.95);border-radius:17px;
+    padding:12px 8px;text-align:center;box-shadow:0 8px 16px -18px rgba(90,60,150,.7);
+  }
+  .stat b{display:block;font-size:20px;font-weight:800;letter-spacing:-.03em;color:#453b63;line-height:1.2}
+  .stat span{display:block;font-size:10.5px;color:#9a92ad;font-weight:600;margin-top:2px}
+
+  .agent-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+  .agent-chip{
+    display:inline-flex;align-items:center;gap:6px;padding:6px 11px 6px 9px;border-radius:999px;
+    background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.95);font-size:11.5px;color:#6a6185;font-weight:600;
+    box-shadow:0 6px 14px -16px rgba(90,60,150,.8);
+  }
+  .agent-chip .st{font-size:10.5px;font-weight:800;color:#8b829f}
+  .agent-chip.working .st{color:#2c8f6d}
+  .agent-chip.done .st{color:#c05a9b}
+  .agent-chip.idle .st{color:#a8915c}
+
+  /* ---------- tabs ---------- */
+  .tabs{display:flex;gap:7px;overflow-x:auto;padding:4px 2px 6px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:none;border:1px solid rgba(255,255,255,.95);background:rgba(255,255,255,.8);color:#655c80;
+    border-radius:999px;padding:9px 16px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;
+    transition:all .2s ease;box-shadow:0 6px 14px -16px rgba(90,60,150,.9);
+  }
+  .tab:hover{color:#4e4470}
+  .tab.active{
+    background:linear-gradient(135deg,#a98bf7,#e79ce0);color:#fff;border-color:rgba(255,255,255,.6);
+    box-shadow:0 12px 22px -14px rgba(140,90,220,.9);
+  }
+  .tab-panel{display:none;animation:fade .28s ease}
+  .tab-panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+  /* ---------- floor plan ---------- */
+  .floor{padding:20px}
+  .floor-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .floor-head h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-.02em}
+  .floor-head p{margin:2px 0 0;font-size:11.5px;color:var(--ink3)}
+  .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:10.5px;color:#8d84a3;font-weight:600}
+  .legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:1px}
+  .floor-map{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .room{
+    position:relative;overflow:hidden;border-radius:22px;padding:15px 15px 14px;min-height:158px;
+    border:1px solid rgba(255,255,255,.9);cursor:pointer;text-align:left;font-family:inherit;
+    display:flex;flex-direction:column;transition:transform .2s ease,box-shadow .25s ease;
+    box-shadow:0 14px 26px -26px rgba(80,50,140,.9);
+  }
+  .room:hover{transform:translateY(-3px);box-shadow:0 20px 32px -24px rgba(80,50,140,.85)}
+  .room::before{
+    content:'';position:absolute;inset:7px;border-radius:16px;border:1px dashed rgba(255,255,255,.85);pointer-events:none;
+  }
+  .room-office{background:linear-gradient(155deg,#f2eaff,#e4d6ff)}
+  .room-content{background:linear-gradient(155deg,#fdebf7,#fadcf1)}
+  .room-event{background:linear-gradient(155deg,#fff6e8,#ffe7c4)}
+  .room-money{background:linear-gradient(155deg,#e9fbf4,#d2f4e6)}
+  .room-tag{font-size:8.5px;letter-spacing:.18em;font-weight:800;color:rgba(80,60,120,.42);text-transform:uppercase}
+  .room h3{margin:2px 0 6px;font-size:15.5px;font-weight:800;letter-spacing:-.02em;color:#463c60;display:flex;align-items:center;gap:6px}
+  .room .who{display:flex;align-items:center;gap:5px;margin-bottom:8px}
+  .mini{
+    width:23px;height:23px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;font-weight:800;
+    background:rgba(255,255,255,.9);color:#6b5a8f;border:1px solid rgba(255,255,255,.95);box-shadow:0 3px 8px -6px rgba(70,50,120,.8);
+  }
+  .who span.nm{font-size:10.5px;color:#7e7398;font-weight:600}
+  .room .line{font-size:11.5px;color:#6e6490;font-weight:600;margin:0 0 auto}
+  .room .line b{color:#544187}
+  .room-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+  .enter{font-size:11px;font-weight:800;color:#7a5ad6;display:inline-flex;align-items:center;gap:3px}
+  .furn{position:absolute;right:12px;bottom:10px;font-size:20px;opacity:.5;pointer-events:none;filter:saturate(.9)}
+  .corridor{
+    margin-top:12px;border-radius:16px;border:1px dashed rgba(150,130,200,.35);
+    background:rgba(255,255,255,.45);padding:9px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    font-size:10.5px;color:#8c84a4;font-weight:700;letter-spacing:.02em;
+  }
+  .corridor em{font-style:normal;opacity:.7}
+
+  /* ---------- chat ---------- */
+  .chat{padding:0;overflow:hidden}
+  .chat-head{display:flex;align-items:center;gap:11px;padding:15px 18px;border-bottom:1px solid var(--line)}
+  .hash{
+    width:38px;height:38px;border-radius:13px;display:grid;place-items:center;flex:none;color:#fff;font-weight:800;font-size:17px;
+    background:linear-gradient(140deg,#b79bf8,#e3a2dd);box-shadow:0 10px 18px -14px rgba(130,90,210,.9);
+  }
+  .chat-title{flex:1;min-width:0}
+  .chat-title b{display:block;font-size:14px;font-weight:800;letter-spacing:-.02em}
+  .chat-title span{display:block;font-size:10.5px;color:var(--ink3);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chat-mode{font-size:10px;font-weight:800;padding:4px 9px;border-radius:999px;background:#efeaf8;color:#7a6f96}
+  .chat-mode.live{background:rgba(95,207,169,.16);color:#2c8f6d}
+  .feed{padding:16px 18px 6px;max-height:min(56vh,470px);overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth}
+  .feed::-webkit-scrollbar{width:6px}
+  .feed::-webkit-scrollbar-thumb{background:rgba(150,130,200,.25);border-radius:99px}
+  .day-sep{display:flex;align-items:center;gap:10px;margin:4px 0 14px;color:#a79fbb;font-size:10px;font-weight:700;letter-spacing:.02em}
+  .day-sep::before,.day-sep::after{content:'';flex:1;height:1px;background:repeating-linear-gradient(90deg,rgba(150,130,200,.3) 0 4px,transparent 4px 8px)}
+  .msg{display:grid;grid-template-columns:32px 1fr;gap:9px;margin-bottom:13px}
+  .av{
+    width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;
+    border:1px solid rgba(255,255,255,.9);box-shadow:0 4px 10px -8px rgba(80,50,140,.9);
+  }
+  .av-violet{background:#e9dfff;color:#6b45cf}
+  .av-pink{background:#ffe0f1;color:#c2559b}
+  .av-mint{background:#d9f7eb;color:#2f9370}
+  .av-amber{background:#fff0d2;color:#a97b1f}
+  .av-ceo{background:#eae6f4;color:#5c5377}
+  .msg-body{min-width:0}
+  .msg-name{font-size:11px;font-weight:800;color:#6b6186;margin-bottom:4px;display:flex;align-items:center;gap:5px}
+  .msg-tag{font-size:9px;font-weight:700;color:#a79fbb;letter-spacing:.02em}
+  .bubble{
+    display:inline-block;max-width:100%;padding:10px 14px;border-radius:3px 16px 16px 16px;
+    background:linear-gradient(155deg,#f7f2ff,#f1ebfb);border:1px solid rgba(255,255,255,.95);
+    font-size:13px;line-height:1.62;color:#4d4568;word-break:break-word;white-space:pre-wrap;
+    box-shadow:0 8px 16px -18px rgba(80,50,140,.8);
+  }
+  .bubble.mine{background:linear-gradient(155deg,#fffdf9,#fff3ea);border-color:rgba(255,235,215,.95)}
+  .msg-time{font-size:10px;color:#ada5bf;margin-top:5px;font-weight:600}
+  .compose{padding:12px 18px 16px;border-top:1px solid var(--line);background:rgba(255,255,255,.35)}
+  .chip-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:7px}
+  .sel{
+    border:1px solid var(--line-strong);background:rgba(255,255,255,.85);color:#6a6185;border-radius:999px;
+    font-size:11.5px;font-weight:700;padding:5px 12px;cursor:pointer;font-family:inherit;transition:all .18s ease;
+  }
+  .sel.active{background:#4a4162;border-color:#4a4162;color:#fff;box-shadow:0 8px 16px -14px rgba(60,45,100,.9)}
+  .quick{
+    border:1px dashed rgba(150,130,200,.4);background:rgba(255,255,255,.7);color:#7b7196;border-radius:999px;
+    font-size:11px;font-weight:700;padding:5px 11px;cursor:pointer;font-family:inherit;
+  }
+  .quick:hover{background:#fff;color:#5f5578}
+  .input-row{display:flex;gap:8px;align-items:center;margin-top:6px}
+  .input-row input{
+    flex:1;min-width:0;border:1px solid rgba(150,130,200,.28);background:rgba(255,255,255,.92);
+    border-radius:999px;padding:11px 16px;font-size:12.5px;font-family:inherit;color:#453b63;outline:none;
+    transition:border-color .2s,box-shadow .2s;
+  }
+  .input-row input::placeholder{color:#b3abc4}
+  .input-row input:focus{border-color:rgba(143,116,240,.6);box-shadow:0 0 0 4px rgba(143,116,240,.12)}
+  .send{
+    flex:none;border:none;border-radius:999px;padding:11px 20px;font-size:12.5px;font-weight:800;color:#fff;cursor:pointer;
+    background:linear-gradient(135deg,#a98bf7,#e096d9);font-family:inherit;
+    box-shadow:0 12px 22px -14px rgba(140,90,220,.95);transition:transform .15s ease,filter .2s;
+  }
+  .send:hover{transform:translateY(-1px);filter:brightness(1.03)}
+  .send:active{transform:none}
+
+  /* ---------- generic content cards ---------- */
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .section-head h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-.02em}
+  .section-head p{margin:2px 0 0;font-size:11.5px;color:var(--ink3)}
+  .grid{display:grid;gap:12px}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .card{
+    background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.95);border-radius:20px;padding:15px 16px;
+    box-shadow:0 14px 26px -28px rgba(80,50,140,.9);position:relative;overflow:hidden;
+  }
+  .card-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .card-ico{
+    width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:15px;flex:none;
+    background:linear-gradient(150deg,#f6f1ff,#efe6ff);border:1px solid rgba(255,255,255,.9);
+  }
+  .card h3{margin:0;font-size:13.5px;font-weight:800;letter-spacing:-.02em;color:#43395e;flex:1;min-width:0}
+  .tag{font-size:9.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:#f0ecf9;color:#7d7298;white-space:nowrap}
+  .tag.on{background:rgba(95,207,169,.16);color:#2c8f6d}
+  .tag.off{background:#f2eef8;color:#9a92ad}
+  .tag.wait{background:rgba(234,185,95,.18);color:#9a7524}
+  .tag.win{background:rgba(238,159,216,.22);color:#b04b8b}
+  .list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+  .list li{position:relative;padding-left:12px;font-size:11.5px;color:#6c6388;line-height:1.55}
+  .list li::before{content:'';position:absolute;left:2px;top:7px;width:4px;height:4px;border-radius:50%;background:rgba(143,116,240,.55)}
+  .list li b{color:#4f4472;font-weight:700}
+  .card-foot{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .mini-chip{font-size:9.5px;font-weight:700;color:#7c7297;background:#f4f0fb;border-radius:999px;padding:3px 8px}
+  .muted{color:var(--ink3)}
+
+  /* ---------- 대표실 ---------- */
+  .office-panel{padding:20px}
+  .progress-wrap{display:flex;align-items:center;gap:12px;margin:12px 0 16px}
+  .progress{flex:1;height:7px;border-radius:99px;background:#ece5f8;overflow:hidden}
+  .progress b{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#a98bf7,#e79ce0);transition:width .4s ease}
+  .progress-txt{font-size:11px;font-weight:800;color:#7a5ad6;white-space:nowrap}
+  .todos{display:flex;flex-direction:column;gap:8px}
+  .todo{
+    display:flex;gap:11px;align-items:flex-start;padding:12px 13px;border-radius:16px;cursor:pointer;
+    background:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.95);
+    box-shadow:0 10px 20px -26px rgba(80,50,140,.9);transition:background .2s,transform .15s;
+  }
+  .todo:hover{transform:translateY(-1px)}
+  .todo input{position:absolute;opacity:0;pointer-events:none}
+  .tick{
+    width:20px;height:20px;border-radius:7px;border:1.5px solid rgba(150,130,200,.5);flex:none;margin-top:1px;
+    display:grid;place-items:center;transition:all .2s ease;background:#fff;
+  }
+  .tick::after{content:'';width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) scale(.6);opacity:0;transition:all .2s ease;margin-top:-2px}
+  .todo.done .tick{background:linear-gradient(135deg,#a98bf7,#e096d9);border-color:transparent}
+  .todo.done .tick::after{opacity:1;transform:rotate(-45deg) scale(1)}
+  .todo.done .todo-title{text-decoration:line-through;color:#a49bba}
+  .todo-main{flex:1;min-width:0}
+  .todo-title{font-size:12.5px;font-weight:700;color:#453b63;line-height:1.45}
+  .todo-meta{font-size:10.5px;color:#948baa;margin-top:2px;line-height:1.5}
+  .due{
+    flex:none;font-size:9.5px;font-weight:800;color:#8a6fd8;background:#f3edff;border-radius:999px;padding:3px 8px;white-space:nowrap;
+  }
+  .add-row{display:flex;gap:8px;margin-top:12px}
+  .add-row input{
+    flex:1;min-width:0;border:1px dashed rgba(150,130,200,.4);background:rgba(255,255,255,.8);border-radius:999px;
+    padding:10px 15px;font-size:12px;font-family:inherit;color:#453b63;outline:none;
+  }
+  .add-row input:focus{border-color:rgba(143,116,240,.65);border-style:solid}
+  .add-row button{
+    flex:none;border:none;border-radius:999px;padding:10px 16px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit;
+    background:#efe9fb;color:#6b4fd0;
+  }
+  .done-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;margin:0;padding:0;list-style:none}
+  .done-list li{font-size:11px;color:#7d7495;display:flex;gap:6px;line-height:1.5}
+  .done-list li span.c{color:#5fcfa9;font-weight:900;flex:none}
+
+  /* ---------- 1350 highlight ---------- */
+  .highlight{
+    position:relative;overflow:hidden;border-radius:22px;padding:18px 18px 16px;color:#fff;
+    background:linear-gradient(140deg,#9c7bf0 0%,#c78ae4 52%,#f0a2cf 100%);
+    box-shadow:0 22px 40px -30px rgba(120,70,190,.95);
+  }
+  .highlight::after{content:'';position:absolute;right:-40px;top:-50px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.22)}
+  .highlight .k{font-size:9.5px;letter-spacing:.16em;font-weight:800;opacity:.85;text-transform:uppercase}
+  .highlight h3{margin:4px 0 3px;font-size:17px;font-weight:800;letter-spacing:-.02em;position:relative}
+  .highlight p{margin:0;font-size:11.5px;opacity:.95;position:relative;line-height:1.6}
+  .pill-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px;position:relative}
+  .pill{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.38);border-radius:999px;padding:4px 10px;font-size:10px;font-weight:700}
+  .pill.solid{background:#fff;color:#8b5ad2;border-color:#fff}
+
+  /* ---------- schedule ---------- */
+  .sched{display:flex;flex-direction:column;gap:6px;border-radius:16px;background:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.95);padding:12px 13px}
+  .sched-row{display:flex;align-items:center;gap:9px;font-size:11.5px;color:#6c6388}
+  .sched-row b{width:38px;flex:none;font-size:11px;color:#544187;font-weight:800}
+  .sched-row .ok{margin-left:auto;font-size:9.5px;font-weight:800;color:#2c8f6d;background:rgba(95,207,169,.14);border-radius:999px;padding:2px 8px}
+
+  /* ---------- modal ---------- */
+  .modal-backdrop{
+    position:fixed;inset:0;z-index:60;background:rgba(52,40,80,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    display:none;align-items:center;justify-content:center;padding:18px;
+  }
+  .modal-backdrop.open{display:flex;animation:fade .2s ease}
+  .modal{
+    width:100%;max-width:560px;max-height:88vh;overflow-y:auto;border-radius:26px;background:#fdfbff;
+    border:1px solid rgba(255,255,255,.95);box-shadow:0 40px 80px -40px rgba(50,30,90,.65);padding:22px;
+  }
+  .modal::-webkit-scrollbar{width:7px}
+  .modal::-webkit-scrollbar-thumb{background:rgba(150,130,200,.3);border-radius:99px}
+  .modal-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:4px}
+  .modal-head h3{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.02em;flex:1}
+  .modal-head p{margin:4px 0 0;font-size:11.5px;color:var(--ink3);line-height:1.55}
+  .close{
+    flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;
+    color:#8c84a4;font-size:15px;line-height:1;display:grid;place-items:center;font-family:inherit;
+  }
+  .field{margin-top:11px}
+  .field label{display:block;font-size:11px;font-weight:800;color:#6b6186;margin-bottom:4px}
+  .field input,.field select,.field textarea{
+    width:100%;border:1px solid rgba(150,130,200,.28);background:#fff;border-radius:12px;padding:9px 12px;
+    font-size:12px;font-family:inherit;color:#453b63;outline:none;transition:border-color .2s,box-shadow .2s;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:rgba(143,116,240,.65);box-shadow:0 0 0 4px rgba(143,116,240,.12)}
+  .field textarea{min-height:70px;resize:vertical;line-height:1.55;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px}
+  .field .hint{font-size:10px;color:#a49cba;margin-top:3px}
+  .modal-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+  .btn{
+    border:none;border-radius:999px;padding:9px 15px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit;
+    transition:transform .15s ease,filter .2s;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn.primary{background:linear-gradient(135deg,#a98bf7,#e096d9);color:#fff;box-shadow:0 12px 22px -16px rgba(140,90,220,.95)}
+  .btn.soft{background:#f1ebfb;color:#6b4fd0}
+  .btn.ghost{background:#fff;border:1px solid var(--line-strong);color:#7b7196}
+  .btn.small{padding:6px 11px;font-size:11px}
+  .status-line{
+    display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;color:#7b7196;
+    background:#f6f2fd;border-radius:12px;padding:9px 12px;margin-top:10px;line-height:1.5;
+  }
+  .status-line.ok{background:rgba(95,207,169,.12);color:#2c8f6d}
+  .status-line.err{background:rgba(240,130,150,.12);color:#b5486a}
+  .divider{height:1px;background:var(--line);margin:18px 0 4px}
+  .sub-head{font-size:12px;font-weight:800;color:#514769;margin:16px 0 6px;display:flex;align-items:center;gap:6px}
+  .sub-head span{font-size:9.5px;font-weight:800;color:#a48cff;background:#f3edff;border-radius:999px;padding:2px 7px}
+  .code-wrap{position:relative;border-radius:14px;background:#2f2942;padding:12px 13px;overflow:hidden;margin-top:8px}
+  .code-wrap pre{
+    margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;line-height:1.65;color:#eae4ff;
+    white-space:pre-wrap;word-break:break-all;
+  }
+  .code-wrap .copy{
+    position:absolute;right:8px;top:8px;border:none;border-radius:8px;background:rgba(255,255,255,.16);color:#fff;
+    font-size:10px;font-weight:800;padding:4px 9px;cursor:pointer;font-family:inherit;
+  }
+  .code-wrap .copy:hover{background:rgba(255,255,255,.28)}
+  .note{
+    font-size:10.5px;line-height:1.6;color:#8a7fa6;background:#f7f3fd;border-radius:12px;padding:10px 12px;margin-top:10px;
+    border-left:3px solid rgba(143,116,240,.35);
+  }
+  .note b{color:#6b4fd0}
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:80;
+    background:#3c3358;color:#fff;font-size:12px;font-weight:700;padding:10px 16px;border-radius:999px;
+    box-shadow:0 16px 30px -18px rgba(40,25,80,.9);opacity:0;pointer-events:none;transition:all .3s ease;max-width:90vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  .foot{text-align:center;font-size:10px;color:#b0a8c2;margin-top:6px;line-height:1.7}
+  .foot b{color:#948bb0;font-weight:700}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:760px){
+    body{padding:16px 12px 48px}
+    .hero{padding:22px 20px 20px;border-radius:26px}
+    .panel{padding:16px 15px 15px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .floor{padding:16px 15px}
+    .floor-map{grid-template-columns:1fr}
+    .room{min-height:auto}
+    .g3,.g4,.g2{grid-template-columns:1fr}
+    .done-list{grid-template-columns:1fr}
+    .office-panel{padding:16px 15px}
+    .modal{padding:18px;border-radius:22px}
+    .feed{max-height:52vh;padding:14px 15px 4px}
+    .chat-head{padding:13px 15px}
+    .compose{padding:11px 15px 14px}
+    .hero-pill{font-size:11px}
+  }
+  @media (max-width:420px){
+    .tab{padding:8px 13px;font-size:12px}
+    .stat b{font-size:18px}
+    .send{padding:11px 16px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-top">
+      <div class="logo">봄</div>
+      <div class="kicker">BOMBOMBOM STUDIO</div>
+    </div>
+    <h1>봄봄봄 스튜디오</h1>
+    <p class="sub">박주형 대표의 1인 AI 오피스 · 숲이(피클)·뮤즈·클로드가 함께 일하고 있어요</p>
+    <div class="hero-pill"><span class="dot pulse"></span> 근무중 <b id="heroWorking">3</b>명 · 대표 박주형 + 실장 숲이 🌸</div>
+  </header>
+
+  <!-- AI STATUS -->
+  <section class="glass panel" aria-label="AI 비서 현황">
+    <div class="panel-head">
+      <h2>AI 비서 <span id="agentCount">3</span>명이 사무실에 있어요</h2>
+      <div class="head-actions">
+        <button class="chip ghost" id="btnLink" type="button">🔗 AI 연동 <span class="badge local" id="connBadge">로컬 모드</span></button>
+        <button class="chip pink" id="btnInvite" type="button">+ 새 AI 초대</button>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="statWorking">2/3</b><span>일하는 중</span></div>
+      <div class="stat"><b id="statTasks">12</b><span>오늘 맡긴 일</span></div>
+      <div class="stat"><b id="statTurn">5</b><span>내 차례</span></div>
+      <div class="stat"><b id="statMemo">12</b><span>협업 메모</span></div>
+    </div>
+    <div class="agent-chips" id="agentChips"></div>
+  </section>
+
+  <!-- TABS -->
+  <nav class="tabs" id="tabs" aria-label="오피스 탭">
+    <button class="tab active" data-tab="floor" type="button">전체 평면도</button>
+    <button class="tab" data-tab="chat" type="button">사내 채팅방</button>
+    <button class="tab" data-tab="office" type="button">대표실</button>
+    <button class="tab" data-tab="content" type="button">콘텐츠팀</button>
+    <button class="tab" data-tab="event" type="button">이벤트·체험단</button>
+    <button class="tab" data-tab="money" type="button">재무·살림</button>
+  </nav>
+
+  <!-- 1. FLOOR -->
+  <section class="glass floor tab-panel active" id="panel-floor">
+    <div class="floor-head">
+      <div>
+        <h2>전체 평면도</h2>
+        <p>방을 누르면 그 부서로 들어가요</p>
+      </div>
+      <div class="legend">
+        <span><i style="background:#5fcfa9"></i>일하는 중</span>
+        <span><i style="background:#ef9fd8"></i>거의 완료</span>
+        <span><i style="background:#d8cfe8"></i>대기 중</span>
+      </div>
+    </div>
+    <div class="floor-map">
+      <button class="room room-office" data-go="office" type="button">
+        <div class="room-tag">Studio 01</div>
+        <h3>대표실 🪟</h3>
+        <div class="who"><span class="mini">나</span><span class="mini">숲</span><span class="nm">대표 · 숲이</span></div>
+        <p class="line">대표님 확인만 남은 일 <b id="floorTurn">5</b>건</p>
+        <div class="room-foot"><span class="mini-chip">내 차례</span><span class="enter">들어가기 →</span></div>
+        <div class="furn">💻</div>
+      </button>
+      <button class="room room-content" data-go="content" type="button">
+        <div class="room-tag">Studio 02</div>
+        <h3>콘텐츠팀 🎬</h3>
+        <div class="who"><span class="mini">뮤</span><span class="nm">뮤즈 · 클로드</span></div>
+        <p class="line">오늘 클립 <b>21</b>종 블로그 글·사진 정리</p>
+        <div class="room-foot"><span class="mini-chip">글 21편</span><span class="enter">들어가기 →</span></div>
+        <div class="furn">🎥</div>
+      </button>
+      <button class="room room-event" data-go="event" type="button">
+        <div class="room-tag">Studio 03</div>
+        <h3>이벤트·체험단 🎁</h3>
+        <div class="who"><span class="mini">숲</span><span class="nm">숲이 자동응모</span></div>
+        <p class="line">오늘 응모 <b>21</b>건 · 당첨 <b>1</b>건 🏆</p>
+        <div class="room-foot"><span class="mini-chip">10·15·20시</span><span class="enter">들어가기 →</span></div>
+        <div class="furn">📦</div>
+      </button>
+      <button class="room room-money" data-go="money" type="button">
+        <div class="room-tag">Studio 04</div>
+        <h3>재무·살림 💰</h3>
+        <div class="who"><span class="mini">클</span><span class="nm">클로드</span></div>
+        <p class="line">구독 정리 · 환불 확인 <b>1</b>건 대기</p>
+        <div class="room-foot"><span class="mini-chip">정산 점검</span><span class="enter">들어가기 →</span></div>
+        <div class="furn">🪴</div>
+      </button>
+    </div>
+    <div class="corridor">
+      <span>복도 · 라운지</span><em>🪴</em><em>☕</em><em>🐈</em>
+      <span style="margin-left:auto">오늘 마지막 업데이트 <b id="floorUpdated">20:40</b></span>
+    </div>
+  </section>
+
+  <!-- 2. CHAT -->
+  <section class="glass chat tab-panel" id="panel-chat">
+    <div class="chat-head">
+      <div class="hash">#</div>
+      <div class="chat-title">
+        <b>봄봄봄-스튜디오</b>
+        <span id="chatSub">부서원 3명 · 대표 박주형 · 실장 숲이</span>
+      </div>
+      <div class="chat-mode" id="chatMode">로컬 저장</div>
+    </div>
+    <div class="feed" id="feed" aria-live="polite"></div>
+    <div class="compose">
+      <div class="chip-row" id="senderRow"></div>
+      <div class="chip-row">
+        <button class="quick" type="button" data-quick="오늘 한 일 완료!">오늘 한 일 완료!</button>
+        <button class="quick" type="button" data-quick="인수인계 확인">인수인계 확인</button>
+        <button class="quick" type="button" data-quick="수고했어요 🌸">수고했어요 🌸</button>
+      </div>
+      <div class="input-row">
+        <input id="msgInput" type="text" maxlength="500" placeholder="선택한 직원/대표님 이름으로 협업 메모를 남기세요" autocomplete="off" />
+        <button class="send" id="sendBtn" type="button">올리기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CEO OFFICE -->
+  <section class="glass office-panel tab-panel" id="panel-office">
+    <div class="section-head">
+      <div>
+        <h2>대표실 · 내 차례 <span id="turnCount" style="color:#8a6fd8">5</span></h2>
+        <p>체크하면 숲이·뮤즈·클로드에게도 바로 보여요</p>
+      </div>
+      <span class="mini-chip" id="officeMode">로컬 저장</span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress"><b id="progressBar" style="width:0%"></b></div>
+      <div class="progress-txt" id="progressTxt">0 / 5 완료</div>
+    </div>
+    <div class="todos" id="todoList"></div>
+    <div class="add-row">
+      <input id="todoInput" type="text" maxlength="80" placeholder="대표실에 새 할 일 적기 (예: 12/24 경품 수령 확인)" autocomplete="off" />
+      <button id="todoAdd" type="button">추가</button>
+    </div>
+
+    <div class="divider"></div>
+    <div class="sub-head">오늘 끝난 일 <span id="doneCount">12</span></div>
+    <ul class="done-list" id="doneList"></ul>
+  </section>
+
+  <!-- 4. CONTENT -->
+  <section class="tab-panel" id="panel-content">
+    <div class="section-head">
+      <div>
+        <h2>콘텐츠팀</h2>
+        <p>유튜브 · 네이버 · 인스타 · 스레드, 채널별 오늘의 상태</p>
+      </div>
+      <span class="mini-chip">담당 뮤즈 · 클로드</span>
+    </div>
+    <div class="grid g2">
+      <article class="card">
+        <div class="card-top"><div class="card-ico">▶️</div><h3>유튜브 · 봄봄봄</h3><span class="tag on">가동 중</span></div>
+        <ul class="list">
+          <li>살림 꿀템 <b>쇼츠·롱폼</b> — 클립 영상을 그대로 살림 리뷰로 연결</li>
+          <li>오늘: 클립 21종 글에 <b>영상 링크·관련 글</b> 매핑</li>
+        </ul>
+        <div class="card-foot"><span class="mini-chip">쇼츠</span><span class="mini-chip">제목 11자 규칙</span></div>
+      </article>
+      <article class="card">
+        <div class="card-top"><div class="card-ico">🐶</div><h3>유튜브 · 뭉치의 하루</h3><span class="tag on">가동 중</span></div>
+        <ul class="list">
+          <li>강아지 일상 <b>숏폼</b> 채널 — 반려 생활 소재</li>
+          <li>오늘: 신규 업로드 없음 · 소재만 대기</li>
+        </ul>
+        <div class="card-foot"><span class="mini-chip">숏폼</span><span class="mini-chip">반려</span></div>
+      </article>
+      <article class="card">
+        <div class="card-top"><div class="card-ico">🎞️</div><h3>네이버 클립</h3><span class="tag on">49편 운영</span></div>
+        <ul class="list">
+          <li>업로드한 클립 <b>21종</b>의 블로그 글이 없어서 오늘 전부 채웠어요</li>
+          <li>사진은 영상에서 <b>3장씩</b> 뽑아 자막·워터마크만 지우고 선명화</li>
+        </ul>
+        <div class="card-foot"><span class="mini-chip">글 21편</span><span class="mini-chip">사진 63장</span><span class="mini-chip">메일 21통</span></div>
+      </article>
+      <article class="card">
+        <div class="card-top"><div class="card-ico">📝</div><h3>네이버 블로그 · 봄봄봄</h3><span class="tag wait">발행은 대표</span></div>
+        <ul class="list">
+          <li>'살림 꿀템 리뷰' — 글·사진은 <b>네이버 메일</b>로 받아 대표님이 직접 발행</li>
+          <li>오늘 21통 도착 · <b>[네이버 클립 영상]</b> 자리에 클립 카드만 넣으면 완성</li>
+        </ul>
+        <div class="card-foot"><span class="mini-chip">임시저장 → 직접 발행</span></div>
+      </article>
+      <article class="card">
+        <div class="card-top"><div class="card-ico">📸</div><h3>인스타그램 · 살림노트</h3><span class="tag on">@_salim_note_</span></div>
+        <ul class="list">
+          <li>사람 없이 자른 <b>무음 릴스 + 자막</b>, 인기 음원 얹기</li>
+          <li>프로필 링크는 <b>인포크링크</b>로 상품 연결</li>
+        </ul>
+        <div class="card-foot"><span class="mini-chip">릴스</span><span class="mini-chip">인포크</span></div>
+      </article>
+      <article class="card">
+        <div class="card-top"><div class="card-ico">🧵</div><h3>스레드 · 살림노트</h3><span class="tag on">@_salim_note_</span></div>
+        <ul class="list">
+          <li>쿠팡 파트너스 <b>한 줄 후기</b> · 실사 사진 세트</li>
+          <li>실사후기 루틴은 <b>중단</b> · 이웃 소통은 재개 준비 중</li>
+        </ul>
+        <div class="card-foot"><span class="mini-chip">한 줄 규칙</span><span class="mini-chip">대가성 문구</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 5. EVENT -->
+  <section class="tab-panel" id="panel-event">
+    <div class="section-head">
+      <div>
+        <h2>이벤트·체험단</h2>
+        <p>설문·경품 자동 응모와 카카오 체험단 진행 상황</p>
+      </div>
+      <span class="mini-chip">담당 숲이</span>
+    </div>
+
+    <div class="grid g2" style="margin-bottom:12px">
+      <div class="sched">
+        <div class="sched-row"><b>10:00</b> 설문·경품 응모 <span class="ok">7건 완료</span></div>
+        <div class="sched-row"><b>15:00</b> 설문·경품 응모 <span class="ok">7건 완료</span></div>
+        <div class="sched-row"><b>18:00</b> 당첨 발표 확인 <span class="ok">18건 확인</span></div>
+        <div class="sched-row"><b>20:00</b> 설문·경품 응모 <span class="ok">7건 완료</span></div>
+      </div>
+      <div class="highlight">
+        <div class="k">🏆 첫 당첨 · 1등</div>
+        <h3>투썸 떠먹는 스트로베리 초콜릿 생크림</h3>
+        <p>고용노동부 고객상담센터 1350<br/>「1350과 함께 크리스마스를」 댓글 이벤트 · 1등 50명</p>
+        <div class="pill-row">
+          <span class="pill solid">댓글 완료</span>
+          <span class="pill">네이버폼 제출 대기 · ~12/21 23:30</span>
+          <span class="pill">12/24 발송 예정</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <article class="card">
+        <div class="card-top"><div class="card-ico">🎁</div><h3>오늘 응모한 곳</h3><span class="tag on">21건</span></div>
+        <ul class="list">
+          <li><b>10시</b> — 마감 임박 위주 7건 · Google 2단계 인증 0건</li>
+          <li><b>15시</b> — 12/18 마감 건부터 7건</li>
+          <li><b>20시</b> — BeFM Kids · 인천항만공사 · 송파구청 · 언론중재위원회 · 충북 인터넷방송 · 광명시 · 겨레말큰사전</li>
+          <li>제외: 본인인증·캡차·네이버 로그인 필수·거주지 제한·반려동물용품</li>
+        </ul>
+        <div class="card-foot"><span class="mini-chip">중복 대조 완료</span><span class="mini-chip">회차별 묶음 보고</span></div>
+      </article>
+      <article class="card">
+        <div class="card-top"><div class="card-ico">🛍️</div><h3>카카오 선물하기 체험단</h3><span class="tag off">중단 · 재개 대기</span></div>
+        <ul class="list">
+          <li>누적 신청 <b>258건</b> · 매일 10:30 신규 확인 루틴</li>
+          <li>11/17부터 PC 차단 화면(<b>/pc-restricted</b>)에 막혀 <b>0건</b>이 이어졌어요</li>
+          <li>재개 여부는 대표님 결정 대기 — 카톡 링크 받기 / 당분간 멈추기</li>
+          <li>당첨되면 <b>15일 안에</b> 사진 5장 + 200자 리뷰 의무</li>
+        </ul>
+        <div class="card-foot"><span class="mini-chip">유아·반려 제외</span><span class="mini-chip">258건</span></div>
+      </article>
+      <article class="card">
+        <div class="card-top"><div class="card-ico">📊</div><h3>18시 당첨 확인 결과</h3><span class="tag win">1건 당첨</span></div>
+        <ul class="list">
+          <li>발표 <b>18건</b> 확인 → 당첨 1 · 미당첨 13 · 직접 확인 1</li>
+          <li>문체부 정부 디지털 소통 평가(500명)는 <b>인스타 스토리·정부 블로그</b> 발표라 대표님 확인 필요</li>
+          <li>Gmail 당첨 메일: 최근 7일 <b>0건</b> (스팸 포함)</li>
+        </ul>
+        <div class="card-foot"><span class="mini-chip">명단 대조</span><span class="mini-chip">증빙 캡처 보관</span></div>
+      </article>
+      <article class="card">
+        <div class="card-top"><div class="card-ico">🗂️</div><h3>응모 기록</h3><span class="tag on">자동 누적</span></div>
+        <ul class="list">
+          <li>기관명·이벤트명·폼 주소·발표일·확인 경로를 표로 계속 쌓아요</li>
+          <li>다음 회차 전에 <b>중복 대조</b> · 발표 지난 대기 건은 다시 훑기</li>
+          <li>0건인 회차는 조용히 넘기고, 회차 단위로 묶어서 보고</li>
+        </ul>
+        <div class="card-foot"><span class="mini-chip">notes.md</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 6. MONEY -->
+  <section class="tab-panel" id="panel-money">
+    <div class="section-head">
+      <div>
+        <h2>재무·살림</h2>
+        <p>수익화·구독·연말에 챙길 일</p>
+      </div>
+      <span class="mini-chip">담당 클로드</span>
+    </div>
+    <div class="grid g2">
+      <article class="card">
+        <div class="card-top"><div class="card-ico">💸</div><h3>쿠팡 파트너스</h3><span class="tag on">수익화 중</span></div>
+        <ul class="list">
+          <li>스레드 <b>@_salim_note_</b> 한 줄 후기 → 파트너스 링크</li>
+          <li>인스타 <b>인포크링크</b>에 상품·링크 등록</li>
+          <li>정산은 파트너스 마이페이지에서 <b>월 단위</b>로 확인 · 12월 실적 점검 필요</li>
+          <li>대가성 문구는 본문에 표기 (광고 티는 빼고)</li>
+        </ul>
+        <div class="card-foot"><span class="mini-chip">파트너스</span><span class="mini-chip">인포크</span></div>
+      </article>
+      <article class="card">
+        <div class="card-top"><div class="card-ico">🤖</div><h3>AI 구독 현황</h3><span class="tag wait">1건 대기</span></div>
+        <ul class="list">
+          <li><b>Claude Pro</b> — 유지 (초안·정리 담당)</li>
+          <li><b>Vmake</b> — 14,000원 재결제 건 <b>환불 회신 대기</b></li>
+          <li>타입캐스트 · CapCut · Higgsfield — 해지·정리 완료</li>
+          <li>새 도구는 무료로 먼저 시험 → 필요 없으면 바로 정리</li>
+        </ul>
+        <div class="card-foot"><span class="mini-chip">유지 1</span><span class="mini-chip">정리 완료 3</span></div>
+      </article>
+      <article class="card">
+        <div class="card-top"><div class="card-ico">🎄</div><h3>연말에 챙길 일</h3><span class="tag">4건</span></div>
+        <ul class="list">
+          <li><b>12/21</b> — 1350 당첨 네이버폼 제출 마감 (23:30)</li>
+          <li><b>12/24</b> — 1350 경품 발송 예정 · 도착 확인</li>
+          <li><b>연말까지</b> — Global Blue 영구 거주지 주소 등록 → 면세 환급 입금</li>
+          <li>연말정산 자료·구독 결제 내역 한 번에 정리</li>
+        </ul>
+        <div class="card-foot"><span class="mini-chip">D-4</span><span class="mini-chip">환급</span></div>
+      </article>
+      <article class="card">
+        <div class="card-top"><div class="card-ico">🧾</div><h3>살림 메모</h3><span class="tag on">정리됨</span></div>
+        <ul class="list">
+          <li>이번 달 블로그 글은 <b>메일로만</b> 받아 두고 발행은 직접</li>
+          <li>이미지 크레딧이 없으면 <b>무료 스톡</b>으로 채우기</li>
+          <li>가족 일정(두 딸 학교·방학)은 아침 브리핑에서 먼저 확인</li>
+        </ul>
+        <div class="card-foot"><span class="mini-chip">생활</span></div>
+      </article>
+    </div>
+  </section>
+
+  <div class="foot">
+    <b>봄봄봄 스튜디오</b> · BOMBOMBOM STUDIO<br/>
+    연락처·주소·계정 정보는 이 페이지에 담지 않아요. 메모는 이 브라우저(또는 연결한 Firebase)에만 저장됩니다.
+  </div>
+</div>
+
+<!-- AI 연동 모달 -->
+<div class="modal-backdrop" id="modalLink" role="dialog" aria-modal="true" aria-labelledby="linkTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div style="flex:1">
+        <h3 id="linkTitle">🔗 AI 연동</h3>
+        <p>Firebase Realtime Database를 연결하면 뮤즈·클로드·숲이의 보고가 실시간으로 이 화면에 올라와요.</p>
+      </div>
+      <button class="close" type="button" data-close="modalLink" aria-label="닫기">✕</button>
+    </div>
+
+    <div class="status-line" id="linkStatus">현재 <b style="margin:0 2px">로컬 모드</b> — 이 브라우저에만 저장돼요.</div>
+
+    <div class="sub-head">1. Firebase 연결 설정 <span>Realtime Database</span></div>
+    <div class="field">
+      <label for="fbDb">databaseURL</label>
+      <input id="fbDb" type="text" placeholder="https://your-project-default-rtdb.firebaseio.com" autocomplete="off" spellcheck="false" />
+      <div class="hint">Firebase 콘솔 → Realtime Database → 데이터 탭 상단의 URL</div>
+    </div>
+    <div class="grid g2" style="gap:0 10px">
+      <div class="field">
+        <label for="fbKey">apiKey</label>
+        <input id="fbKey" type="text" placeholder="AIza..." autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="field">
+        <label for="fbProject">projectId</label>
+        <input id="fbProject" type="text" placeholder="your-project" autocomplete="off" spellcheck="false" />
+      </div>
+    </div>
+    <div class="field">
+      <label for="fbAuth">authDomain (선택)</label>
+      <input id="fbAuth" type="text" placeholder="your-project.firebaseapp.com" autocomplete="off" spellcheck="false" />
+    </div>
+    <div class="field">
+      <label for="fbJson">또는 firebaseConfig 전체 붙여넣기</label>
+      <textarea id="fbJson" placeholder='{
+  "apiKey": "...",
+  "authDomain": "...firebaseapp.com",
+  "databaseURL": "...firebaseio.com",
+  "projectId": "..."
+}' spellcheck="false"></textarea>
+      <div class="hint">콘솔이 준 객체를 그대로 붙여넣고 [JSON 채우기]를 누르면 위 칸이 채워져요.</div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn soft small" id="fbFill" type="button">JSON 채우기</button>
+      <button class="btn ghost small" id="fbTest" type="button">연결 테스트</button>
+      <button class="btn primary small" id="fbSave" type="button">저장하고 연결</button>
+      <button class="btn ghost small" id="fbOff" type="button">연결 해제</button>
+    </div>
+    <div class="note">
+      <b>공개 페이지 주의</b> — 이 페이지는 누구나 열 수 있어요. Realtime Database 규칙을 <code>"read": true, "write": true</code>로 열어두면
+      들어오는 사람 누구나 읽고 쓸 수 있으니, 먼저 Firebase 콘솔에서 규칙을 정하고 전화번호·주소·이메일 같은 개인정보는 올리지 마세요.
+    </div>
+
+    <div class="divider"></div>
+    <div class="sub-head">2. 뮤즈(Muse) 실시간 연동 <span>복사해서 지시</span></div>
+    <p style="font-size:11.5px;color:#7c7297;margin:2px 0 0;line-height:1.6">
+      아래 프롬프트를 뮤즈에게 그대로 붙여넣으면, 뮤즈가 REST API로 채팅·상태·할 일을 이 오피스에 바로 올려요.
+    </p>
+    <div class="modal-actions">
+      <button class="btn primary small" id="copyPrompt" type="button">연동 프롬프트 복사</button>
+      <button class="btn ghost small" id="copyCurl" type="button">curl 복사</button>
+      <button class="btn ghost small" id="copyJson" type="button">JSON 예시 복사</button>
+    </div>
+
+    <div class="code-wrap">
+      <button class="copy" type="button" data-copy="codeJson">복사</button>
+      <pre id="codeJson">POST {databaseURL}/office/messages.json
+Content-Type: application/json
+
+{
+  "sender": "뮤즈",
+  "role": "assistant",
+  "text": "오늘 클립 3종 제목·도입 정리 완료",
+  "timestamp": 1765972800000,
+  "tab": "chat"
+}</pre>
+    </div>
+    <div class="code-wrap" style="margin-top:8px">
+      <button class="copy" type="button" data-copy="codeCurl">복사</button>
+      <pre id="codeCurl">curl -X POST "$DATABASE_URL/office/messages.json" \
+  -H "Content-Type: application/json" \
+  -d '{"sender":"뮤즈","role":"assistant",
+       "text":"오늘 클립 3종 제목·도입 정리 완료",
+       "timestamp":1765972800000,"tab":"chat"}'</pre>
+    </div>
+    <div class="note">
+      상태는 <code>office/agents/muse/status</code>에 <code>"working"</code>·<code>"done"</code>·<code>"idle"</code>,
+      할 일 체크는 <code>office/todos/&lt;id&gt;/done</code>에 <code>true</code>/<code>false</code>로 바로 반영돼요.
+    </div>
+  </div>
+</div>
+
+<!-- 새 AI 초대 모달 -->
+<div class="modal-backdrop" id="modalInvite" role="dialog" aria-modal="true" aria-labelledby="inviteTitle">
+  <div class="modal" style="max-width:460px">
+    <div class="modal-head">
+      <div style="flex:1">
+        <h3 id="inviteTitle">+ 새 AI 초대</h3>
+        <p>사무실에 함께 일할 AI를 한 명 더 들여요.</p>
+      </div>
+      <button class="close" type="button" data-close="modalInvite" aria-label="닫기">✕</button>
+    </div>
+    <div class="field">
+      <label for="agName">이름</label>
+      <input id="agName" type="text" maxlength="20" placeholder="예: 밤톨" autocomplete="off" />
+    </div>
+    <div class="grid g2" style="gap:0 10px">
+      <div class="field">
+        <label for="agTag">괄호 이름</label>
+        <input id="agTag" type="text" maxlength="20" placeholder="예: Nighto" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="agEmoji">이모지</label>
+        <input id="agEmoji" type="text" maxlength="4" value="🤖" autocomplete="off" />
+      </div>
+    </div>
+    <div class="field">
+      <label for="agRole">역할 (한 줄)</label>
+      <input id="agRole" type="text" maxlength="40" placeholder="예: 이미지 편집 · 썸네일" autocomplete="off" />
+    </div>
+    <div class="grid g2" style="gap:0 10px">
+      <div class="field">
+        <label for="agStatus">상태</label>
+        <select id="agStatus">
+          <option value="working">일하는 중</option>
+          <option value="idle">대기 중</option>
+          <option value="done">거의 완료</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="agZone">자리</label>
+        <select id="agZone">
+          <option value="office">대표실</option>
+          <option value="content">콘텐츠팀</option>
+          <option value="event">이벤트·체험단</option>
+          <option value="money">재무·살림</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn primary" id="agAdd" type="button">사무실에 초대하기</button>
+      <button class="btn ghost" type="button" data-close="modalInvite">취소</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module">
+/* =========================================================
+   봄봄봄 스튜디오 · 1인 AI 오피스
+   - 기본은 localStorage, Firebase Realtime Database를 붙이면 실시간 동기화
+   ========================================================= */
+
+/* 1) 기본 Firebase 설정 — 여기에 값을 채워 두면 접속하자마자 연결됩니다. */
+const DEFAULT_FIREBASE_CONFIG = {
+  apiKey: "",
+  authDomain: "",
+  databaseURL: "",
+  projectId: "",
+  storageBucket: "",
+  messagingSenderId: "",
+  appId: ""
+};
+const FIREBASE_SDK = "https://www.gstatic.com/firebasejs/10.12.2";
+const LS_STATE = "bom-office-state-v1";
+const LS_FB = "bom-office-firebase-v1";
+
+/* 2) 오늘의 기록 (12/17) */
+const TODAY = "2026-12-17";
+const TODAY_TASKS = [
+  "아침 브리핑 (날씨·일정·마감)",
+  "10시 설문·경품 7건 응모",
+  "15시 설문·경품 7건 응모",
+  "20시 설문·경품 7건 응모",
+  "클립 7종 → 블로그 글·사진·메일",
+  "클립 14종 → 블로그 글·사진·메일",
+  "18시 당첨 발표 18건 대조",
+  "1350 1등 ‘당첨 확인’ 댓글",
+  "네이버폼용 계정명 캡처 준비",
+  "응모 기록(notes) 갱신",
+  "카카오 체험단 상태 점검",
+  "메일 21통 발송·첨부 검증"
+];
+
+const SEED_AGENTS = [
+  { id:"soopi", name:"숲이", tag:"피클", emoji:"🌸", status:"working", zone:"office",
+    role:"실장 · 일정·리서치·발행 보조", color:"violet" },
+  { id:"muse", name:"뮤즈", tag:"Muse", emoji:"🎨", status:"working", zone:"content",
+    role:"콘텐츠 기획 · 제목·카피", color:"pink" },
+  { id:"claude", name:"클로드", tag:"Claude", emoji:"📐", status:"idle", zone:"money",
+    role:"초안·정리 · 문서 작업", color:"mint" }
+];
+
+const SEED_TODOS = [
+  { id:"t1350", title:"1350 1등 당첨 — 네이버폼 제출", done:false, due:"12/21 23:30",
+    meta:"네이버 로그인 후 계정명 캡처 업로드 · 숲이가 캡처를 미리 준비해 뒀어요" },
+  { id:"tgb", title:"Global Blue 영구 거주지 주소 등록", done:false, due:"연말까지",
+    meta:"도쿄 면세 환급(카르티에·셀린느) 입금 마무리 — 내 프로필 > 영구 거주지 주소" },
+  { id:"tnaver", title:"네이버 로그인 보안 확인", done:false, due:"상시",
+    meta:"영수증 보안 확인이 풀리면 블로그 이웃 10명 소통 루틴을 다시 켜요" },
+  { id:"tmc", title:"문체부 정부 디지털 소통 평가 명단 확인", done:false, due:"발표됨",
+    meta:"인스타그램 스토리 · ‘대한민국 정부’ 블로그에만 발표 (500명 규모)" },
+  { id:"tvmake", title:"Vmake 환불 처리 확인", done:false, due:"회신 대기",
+    meta:"재결제된 구독료 환불 회신 확인 · 안 오면 다시 항의" }
+];
+
+const SEED_MESSAGES = [
+  { id:"m01", sender:"soopi", timestamp: ts("09:12"),
+    text:"아침 브리핑 올렸어요. 전주는 5°C 이슬비, 오전 10시 무렵까지 온대요 ☔ 오늘은 설문·경품 10·15·20시 응모, 18시 당첨 확인까지 제가 챙길게요." },
+  { id:"m02", sender:"soopi", timestamp: ts("10:20"),
+    text:"10시 회차 완료 — 신규 7건 응모했어요. Google 2단계 인증 알림은 안 울렸습니다." },
+  { id:"m03", sender:"soopi", timestamp: ts("12:10"),
+    text:"네이버 클립에만 있고 블로그엔 없던 7종, 블로그 글 7편 + 사진 21장 + 메일 7통 만들어서 네이버 메일로 보냈어요." },
+  { id:"m04", sender:"soopi", timestamp: ts("15:20"),
+    text:"15시 회차도 신규 7건 완료. 12/18 마감 건부터 먼저 골랐어요." },
+  { id:"m05", sender:"claude", timestamp: ts("16:05"),
+    text:"글 21편 제목·도입 검수 메모 정리해 뒀습니다. 13번 휴지통 글은 영상이 11초로 짧아서 before 컷을 넣은 구성이 그대로 좋아 보여요." },
+  { id:"m06", sender:"soopi", timestamp: ts("17:33"),
+    text:"나머지 클립 14종까지 끝! 블로그 글 14편 + 사진 42장 + 메일 14통. 이제 올려 두신 클립 중 블로그에 없던 21종은 전부 채웠습니다." },
+  { id:"m07", sender:"muse", timestamp: ts("18:10"),
+    text:"🏆 1350 1등 당첨됐어요! 투썸플레이스 떠먹는 스트로베리 초콜릿 생크림 — 발표 게시물 1등 명단에서 @봄봄봄-home 확인했어요." },
+  { id:"m08", sender:"muse", timestamp: ts("18:19"),
+    text:"수령은 두 단계예요. ① 발표 게시물에 ‘당첨 확인’ 댓글 ② 계정명 캡처 + 이름·연락처를 12/21 23:30까지 네이버폼에 제출. 캡처는 제가 미리 찍어 뒀습니다." },
+  { id:"m09", sender:"soopi", timestamp: ts("18:35"),
+    text:"‘당첨 확인’ 댓글 등록했고 새로고침해도 그대로 남아 있어요. 네이버폼은 네이버 로그인이 필요해서 대표님 차례로 올렸습니다." },
+  { id:"m10", sender:"soopi", timestamp: ts("20:23"),
+    text:"20시 회차 7건 완료 — BeFM Kids · 인천항만공사 · 송파구청 · 언론중재위원회 · 충북 인터넷방송 · 광명시 · 겨레말큰사전." },
+  { id:"m11", sender:"claude", timestamp: ts("20:40"),
+    text:"인천항만공사 건은 폼은 냈는데 유튜브 구독을 못 눌렀어요. 내일 10시 회차에 구독만 채우면 됩니다." },
+  { id:"m12", sender:"ceo", timestamp: ts("22:05"),
+    text:"오늘 한 일 완료! 수고했어요 🌸" }
+];
+
+function ts(hhmm){
+  const [h,m] = hhmm.split(":").map(Number);
+  return new Date(`${TODAY}T${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:00+09:00`).getTime();
+}
+
+/* 3) 유틸 */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const esc = (s="") => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clone = o => JSON.parse(JSON.stringify(o));
+
+function toast(msg){
+  const el = $("#toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(()=>el.classList.remove("show"), 2600);
+}
+function fmtTime(d){
+  let h = d.getHours(); const m = String(d.getMinutes()).padStart(2,"0");
+  const ap = h < 12 ? "오전" : "오후";
+  h = h % 12 || 12;
+  return `${ap} ${h}:${m}`;
+}
+function dayKey(d){ return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`; }
+function dayLabel(d){
+  const now = new Date();
+  const md = `${d.getMonth()+1}월 ${d.getDate()}일`;
+  if(dayKey(d) === dayKey(now)) return `오늘 · ${md}`;
+  const wd = ["일","월","화","수","목","금","토"][d.getDay()];
+  return `${md} (${wd})`;
+}
+function uid(){ return "a" + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+
+/* 4) 상태 */
+const state = {
+  agents: [],
+  todos: [],
+  messages: [],
+  mode: "local",
+  fb: null,
+  fbApp: null,
+  seedDone: false,
+  lastSync: null
+};
+
+function loadLocal(){
+  try{
+    const raw = localStorage.getItem(LS_STATE);
+    if(!raw) return false;
+    const d = JSON.parse(raw);
+    if(Array.isArray(d.agents) && d.agents.length) state.agents = d.agents;
+    if(Array.isArray(d.todos)) state.todos = d.todos;
+    if(Array.isArray(d.messages)) state.messages = d.messages;
+    return true;
+  }catch(e){ return false; }
+}
+function seedDefaults(){
+  if(!state.agents.length) state.agents = clone(SEED_AGENTS);
+  if(!state.todos.length) state.todos = clone(SEED_TODOS);
+  if(!state.messages.length) state.messages = clone(SEED_MESSAGES);
+}
+function saveLocal(){
+  try{
+    localStorage.setItem(LS_STATE, JSON.stringify({
+      agents: state.agents, todos: state.todos, messages: state.messages
+    }));
+  }catch(e){ /* 저장 공간 부족 등은 조용히 무시 */ }
+}
+function save(){ saveLocal(); }
+
+/* 5) Firebase */
+function fbConfigSaved(){
+  try{ return JSON.parse(localStorage.getItem(LS_FB) || "null"); }catch(e){ return null; }
+}
+function currentConfig(){
+  const saved = fbConfigSaved();
+  const base = {...DEFAULT_FIREBASE_CONFIG, ...(saved || {})};
+  return base;
+}
+async function initSdk(cfg){
+  const appMod = await import(`${FIREBASE_SDK}/firebase-app.js`);
+  const dbMod = await import(`${FIREBASE_SDK}/firebase-database.js`);
+  if(state.fbApp){
+    try{ await appMod.deleteApp(state.fbApp); }catch(e){}
+  }
+  const app = appMod.initializeApp(cfg, "bom-office");
+  state.fbApp = app;
+  state.fb = { m: dbMod, db: dbMod.getDatabase(app) };
+  return state.fb;
+}
+const withTimeout = (p, ms) => Promise.race([p, new Promise((_,rej)=>setTimeout(()=>rej(new Error("응답이 없어요 (timeout)")), ms))]);
+
+function objFromMessages(list){
+  const out = {};
+  list.forEach((m,i)=>{ out[m.id || ("s"+i)] = {sender:m.sender, text:m.text, timestamp:m.timestamp}; });
+  return out;
+}
+function objFromAgents(list){
+  const out = {};
+  list.forEach(a=>{ out[a.id] = {...a}; });
+  return out;
+}
+function objFromTodos(list){
+  const out = {};
+  list.forEach(t=>{ out[t.id] = {...t}; });
+  return out;
+}
+
+async function connectFirebase(cfg, opts={}){
+  if(!cfg || !cfg.databaseURL){
+    setMode("local");
+    if(!opts.silent) toast("databaseURL이 없어서 로컬 모드로 둡니다");
+    return false;
+  }
+  try{
+    const {m, db} = await initSdk(cfg);
+    await withTimeout(m.get(m.ref(db, "office/meta")), 9000);
+
+    // 서버가 비어 있으면 지금 화면 상태를 씨앗으로 올린다
+    const seedTargets = [
+      ["office/messages", objFromMessages(state.messages)],
+      ["office/agents", objFromAgents(state.agents)],
+      ["office/todos", objFromTodos(state.todos)]
+    ];
+    for(const [path, data] of seedTargets){
+      const snap = await withTimeout(m.get(m.ref(db, path)), 9000);
+      if(!snap.exists()) await m.set(m.ref(db, path), data);
+    }
+    await m.set(m.ref(db, "office/meta"), { name:"봄봄봄 스튜디오", updatedAt: Date.now() });
+
+    bindFirebase(m, db);
+    setMode("firebase");
+    if(!opts.silent) toast("Firebase 실시간 연결 완료 ✨");
+    return true;
+  }catch(err){
+    setMode("local");
+    const msg = err && err.message ? err.message : String(err);
+    if(!opts.silent) toast("연결 실패: " + msg);
+    setStatusLine("err", "연결하지 못했어요 — " + esc(msg) + "<br/>databaseURL·규칙(권한)·SDK 접근을 확인해 주세요.");
+    return false;
+  }
+}
+
+function bindFirebase(m, db){
+  m.onValue(m.ref(db, "office/messages"), snap => {
+    const v = snap.val();
+    if(!v) return;
+    state.messages = Object.entries(v)
+      .map(([id, x]) => ({ id, sender:x.sender || "soopi", text:x.text || "", timestamp: Number(x.timestamp) || Date.now() }))
+      .filter(x => x.text)
+      .sort((a,b) => a.timestamp - b.timestamp);
+    saveLocal(); renderMessages(); renderStats();
+    state.lastSync = new Date();
+  });
+  m.onValue(m.ref(db, "office/agents"), snap => {
+    const v = snap.val();
+    if(!v) return;
+    const list = Object.entries(v).map(([id, x]) => ({
+      id, name:x.name||"AI", tag:x.tag||"", emoji:x.emoji||"🤖",
+      status:x.status||"idle", zone:x.zone||"content", role:x.role||"", color:x.color||"violet"
+    }));
+    if(list.length){
+      state.agents = list.sort((a,b)=> a.name.localeCompare(b.name, "ko"));
+      saveLocal(); renderAgents(); renderStats(); renderSenderRow(); renderFloor();
+    }
+  });
+  m.onValue(m.ref(db, "office/todos"), snap => {
+    const v = snap.val();
+    if(!v) return;
+    state.todos = Object.keys(v).map(id => ({
+      id, title:v[id].title||"", meta:v[id].meta||"", due:v[id].due||"", done: !!v[id].done
+    }));
+    saveLocal(); renderTodos(); renderStats(); renderFloor();
+  });
+}
+
+function setMode(mode){
+  state.mode = mode;
+  const badge = $("#connBadge");
+  const chatMode = $("#chatMode");
+  const officeMode = $("#officeMode");
+  const live = mode === "firebase";
+  badge.textContent = live ? "실시간 연결됨" : "로컬 모드";
+  badge.classList.toggle("live", live);
+  badge.classList.toggle("local", !live);
+  chatMode.textContent = live ? "● 실시간" : "로컬 저장";
+  chatMode.classList.toggle("live", live);
+  officeMode.textContent = live ? "● 실시간 연결됨" : "로컬 저장";
+  setStatusLine(live ? "ok" : "", live
+    ? "Firebase 실시간 연결됨 — 채팅·AI 상태·할 일이 모든 기기에서 함께 바뀝니다."
+    : "현재 <b style='margin:0 2px'>로컬 모드</b> — 이 브라우저에만 저장돼요.");
+}
+
+function setStatusLine(kind, html){
+  const el = $("#linkStatus");
+  el.className = "status-line" + (kind ? " " + kind : "");
+  el.innerHTML = html;
+}
+
+async function fbWrite(path, value, method="set"){
+  if(state.mode !== "firebase" || !state.fb) return;
+  try{
+    const {m, db} = state.fb;
+    if(method === "push") await m.push(m.ref(db, path), value);
+    else if(method === "update") await m.update(m.ref(db, path), value);
+    else await m.set(m.ref(db, path), value);
+  }catch(err){
+    toast("동기화 실패: " + (err.message || err));
+  }
+}
+
+/* 6) 렌더 */
+function personFor(raw){
+  const key = String(raw || "");
+  if(key === "ceo") return { name:"대표(나)", tag:"", initial:"나", color:"ceo" };
+  const a = state.agents.find(x => x.id === key)
+    || state.agents.find(x => x.name === key)
+    || state.agents.find(x => `${x.name} (${x.tag})` === key)
+    || state.agents.find(x => (x.name + x.tag) === key);
+  if(a) return { id:a.id, name:`${a.name} (${a.tag})`, tag:"", initial:a.name.slice(0,1), color:a.color || "violet" };
+  return { name:key || "AI", tag:"", initial:(key || "A").slice(0,1), color:"violet" };
+}
+
+function renderAgents(){
+  const wrap = $("#agentChips");
+  wrap.innerHTML = state.agents.map(a => {
+    const st = a.status === "working" ? "일하는 중" : a.status === "done" ? "거의 완료" : "대기 중";
+    return `<span class="agent-chip ${esc(a.status)}">
+      <span class="dot" style="background:${a.status==="working"?"#5fcfa9":a.status==="done"?"#ef9fd8":"#d8cfe8"}"></span>
+      ${esc(a.name)} (${esc(a.tag)}) · <span class="st">${st}</span>
+    </span>`;
+  }).join("");
+  $("#agentCount").textContent = state.agents.length;
+  $("#chatSub").textContent = `부서원 ${state.agents.length}명 · 대표 박주형 · 실장 숲이`;
+}
+
+function renderStats(){
+  const working = state.agents.filter(a => a.status === "working").length;
+  const open = state.todos.filter(t => !t.done).length;
+  $("#statWorking").textContent = `${working}/${state.agents.length || 3}`;
+  $("#statTasks").textContent = TODAY_TASKS.length;
+  $("#statTurn").textContent = open;
+  $("#statMemo").textContent = state.messages.length;
+  $("#heroWorking").textContent = state.agents.filter(a => a.status !== "idle").length || state.agents.length;
+}
+
+function renderSenderRow(){
+  const row = $("#senderRow");
+  const prev = row.dataset.sender || "ceo";
+  const people = [{id:"ceo", label:"대표(나)"}, ...state.agents.map(a => ({id:a.id, label:a.name}))];
+  row.innerHTML = people.map(p =>
+    `<button class="sel ${p.id===prev?"active":""}" type="button" data-sender="${esc(p.id)}">${esc(p.label)}</button>`
+  ).join("");
+  row.dataset.sender = people.some(p=>p.id===prev) ? prev : "ceo";
+  $$(".sel", row).forEach(btn => {
+    btn.addEventListener("click", () => {
+      row.dataset.sender = btn.dataset.sender;
+      $$(".sel", row).forEach(b => b.classList.toggle("active", b === btn));
+    });
+  });
+}
+
+function renderMessages(){
+  const feed = $("#feed");
+  if(!feed) return;
+  const list = [...state.messages].sort((a,b) => a.timestamp - b.timestamp);
+  let html = "", lastDay = "";
+  for(const m of list){
+    const d = new Date(m.timestamp);
+    if(dayKey(d) !== lastDay){
+      html += `<div class="day-sep"><span>${esc(dayLabel(d))}</span></div>`;
+      lastDay = dayKey(d);
+    }
+    const p = personFor(m.sender);
+    html += `<div class="msg">
+      <div class="av av-${esc(p.color)}">${esc(p.initial)}</div>
+      <div class="msg-body">
+        <div class="msg-name">${esc(p.name)}${p.tag ? ` <span class="msg-tag">${esc(p.tag)}</span>` : ""}</div>
+        <div class="bubble ${m.sender==="ceo"?"mine":""}">${esc(m.text)}</div>
+        <div class="msg-time">${fmtTime(d)}</div>
+      </div>
+    </div>`;
+  }
+  feed.innerHTML = html || `<div class="day-sep"><span>아직 메모가 없어요</span></div>`;
+  feed.scrollTop = feed.scrollHeight;
+}
+
+function renderTodos(){
+  const wrap = $("#todoList");
+  const done = state.todos.filter(t => t.done).length;
+  const total = state.todos.length || 1;
+  $("#progressBar").style.width = Math.round(done / total * 100) + "%";
+  $("#progressTxt").textContent = `${done} / ${state.todos.length} 완료`;
+  $("#turnCount").textContent = state.todos.filter(t => !t.done).length;
+  $("#floorTurn").textContent = state.todos.filter(t => !t.done).length;
+  wrap.innerHTML = state.todos.map(t => `
+    <label class="todo ${t.done ? "done" : ""}" data-id="${esc(t.id)}">
+      <input type="checkbox" ${t.done ? "checked" : ""} data-id="${esc(t.id)}" />
+      <span class="tick"></span>
+      <span class="todo-main">
+        <span class="todo-title">${esc(t.title)}</span>
+        ${t.meta ? `<span class="todo-meta">${esc(t.meta)}</span>` : ""}
+      </span>
+      ${t.due ? `<span class="due">${esc(t.due)}</span>` : ""}
+    </label>
+  `).join("");
+  $$('input[type="checkbox"]', wrap).forEach(cb => {
+    cb.addEventListener("change", () => toggleTodo(cb.dataset.id, cb.checked));
+  });
+
+  $("#doneCount").textContent = TODAY_TASKS.length;
+  $("#doneList").innerHTML = TODAY_TASKS.map(t => `<li><span class="c">✓</span>${esc(t)}</li>`).join("");
+}
+
+function renderFloor(){
+  $("#floorUpdated").textContent = state.lastSync
+    ? fmtTime(state.lastSync).replace("오전 ","").replace("오후 ","")
+    : "20:40";
+}
+
+/* 7) 액션 */
+function addMessage(sender, text){
+  const timestamp = Date.now();
+  if(state.mode === "firebase"){
+    fbWrite("office/messages", {sender, text, timestamp}, "push");
+    state.messages.push({ id: uid(), sender, text, timestamp });
+  }else{
+    state.messages.push({ id: uid(), sender, text, timestamp });
+    saveLocal();
+  }
+  renderMessages(); renderStats();
+}
+
+function toggleTodo(id, done){
+  const t = state.todos.find(x => x.id === id);
+  if(!t) return;
+  t.done = done;
+  if(state.mode === "firebase") fbWrite(`office/todos/${id}/done`, done);
+  saveLocal(); renderTodos(); renderStats(); renderFloor();
+}
+
+function addTodo(title){
+  const id = "t" + uid();
+  const todo = { id, title, meta:"대표실에서 직접 추가", due:"", done:false };
+  state.todos.push(todo);
+  if(state.mode === "firebase") fbWrite(`office/todos/${id}`, todo);
+  saveLocal(); renderTodos(); renderStats(); renderFloor();
+  toast("할 일을 추가했어요");
+}
+
+function addAgent(data){
+  const id = "ag" + uid();
+  const colors = ["violet","pink","mint","amber"];
+  const agent = {
+    id, name:data.name, tag:data.tag || "AI", emoji:data.emoji || "🤖",
+    status:data.status, zone:data.zone, role:data.role || "",
+    color: colors[state.agents.length % colors.length]
+  };
+  state.agents.push(agent);
+  if(state.mode === "firebase") fbWrite(`office/agents/${id}`, agent);
+  saveLocal(); renderAgents(); renderStats(); renderSenderRow(); renderFloor();
+  toast(`${agent.name}을(를) 사무실에 초대했어요`);
+}
+
+/* 8) 이벤트 */
+function switchTab(name){
+  $$(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === name));
+  $$(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + name));
+  if(name === "chat") renderMessages();
+}
+
+$$(".tab").forEach(t => t.addEventListener("click", () => switchTab(t.dataset.tab)));
+$$(".room").forEach(r => r.addEventListener("click", () => switchTab(r.dataset.go)));
+
+// 채팅 전송
+$("#sendBtn").addEventListener("click", () => {
+  const input = $("#msgInput");
+  const text = input.value.trim();
+  if(!text){ input.focus(); toast("보낼 메모를 적어 주세요"); return; }
+  const sender = $("#senderRow").dataset.sender || "ceo";
+  addMessage(sender, text);
+  input.value = "";
+  input.focus();
+});
+$("#msgInput").addEventListener("keydown", e => {
+  if(e.key === "Enter" && !e.isComposing){ e.preventDefault(); $("#sendBtn").click(); }
+});
+$$(".quick").forEach(q => q.addEventListener("click", () => {
+  const input = $("#msgInput");
+  input.value = q.dataset.quick;
+  input.focus();
+}));
+
+// 할 일 추가
+$("#todoAdd").addEventListener("click", () => {
+  const input = $("#todoInput");
+  const v = input.value.trim();
+  if(!v){ input.focus(); return; }
+  addTodo(v);
+  input.value = "";
+});
+$("#todoInput").addEventListener("keydown", e => {
+  if(e.key === "Enter" && !e.isComposing){ e.preventDefault(); $("#todoAdd").click(); }
+});
+
+// 모달 열고 닫기
+function openModal(id){
+  const el = $("#" + id);
+  if(!id || !el) return;
+  if(id === "modalLink") fillConfigForm(currentConfig());
+  el.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeModal(id){
+  const el = $("#" + id);
+  if(el) el.classList.remove("open");
+  if(!$$(".modal-backdrop.open").length) document.body.style.overflow = "";
+}
+$("#btnLink").addEventListener("click", () => openModal("modalLink"));
+$("#btnInvite").addEventListener("click", () => openModal("modalInvite"));
+$$("[data-close]").forEach(b => b.addEventListener("click", () => closeModal(b.dataset.close)));
+$$(".modal-backdrop").forEach(bd => bd.addEventListener("click", e => { if(e.target === bd) closeModal(bd.id); }));
+document.addEventListener("keydown", e => {
+  if(e.key === "Escape") $$(".modal-backdrop.open").forEach(m => closeModal(m.id));
+});
+
+// Firebase 폼
+function fillConfigForm(cfg){
+  $("#fbDb").value = cfg.databaseURL || "";
+  $("#fbKey").value = cfg.apiKey || "";
+  $("#fbProject").value = cfg.projectId || "";
+  $("#fbAuth").value = cfg.authDomain || "";
+}
+function readConfigForm(){
+  return {
+    apiKey: $("#fbKey").value.trim(),
+    authDomain: $("#fbAuth").value.trim(),
+    databaseURL: $("#fbDb").value.trim().replace(/\/+$/, ""),
+    projectId: $("#fbProject").value.trim()
+  };
+}
+function saveConfig(cfg){
+  try{ localStorage.setItem(LS_FB, JSON.stringify(cfg)); }catch(e){}
+}
+$("#fbJson").addEventListener("input", () => {
+  const v = $("#fbJson").value.trim();
+  if(!v) return;
+  try{
+    const o = JSON.parse(v.replace(/^const\s+firebaseConfig\s*=\s*/, "").replace(/;?\s*$/, ""));
+    if(o && typeof o === "object"){
+      if(o.databaseURL) $("#fbDb").value = o.databaseURL;
+      if(o.apiKey) $("#fbKey").value = o.apiKey;
+      if(o.projectId) $("#fbProject").value = o.projectId;
+      if(o.authDomain) $("#fbAuth").value = o.authDomain;
+      saveConfig({...DEFAULT_FIREBASE_CONFIG, ...o});
+      toast("JSON에서 설정을 읽었어요");
+    }
+  }catch(e){ /* 입력 중에는 조용히 */ }
+});
+$("#fbFill").addEventListener("click", () => {
+  const v = $("#fbJson").value.trim();
+  if(!v){ toast("firebaseConfig JSON을 붙여넣어 주세요"); return; }
+  try{
+    const o = JSON.parse(v.replace(/^const\s+firebaseConfig\s*=\s*/, "").replace(/;?\s*$/, ""));
+    fillConfigForm({...DEFAULT_FIREBASE_CONFIG, ...o});
+    saveConfig({...DEFAULT_FIREBASE_CONFIG, ...o});
+    toast("설정을 채웠어요");
+  }catch(e){ toast("JSON 형식을 확인해 주세요"); }
+});
+$("#fbTest").addEventListener("click", async () => {
+  const cfg = readConfigForm();
+  if(!cfg.databaseURL){ setStatusLine("err","databaseURL을 먼저 넣어 주세요."); return; }
+  setStatusLine("", "연결을 확인하는 중…");
+  const ok = await connectFirebase(cfg, {silent:true});
+  if(ok){
+    saveConfig(cfg);
+    setStatusLine("ok","연결 성공! 채팅·AI 상태·할 일이 실시간으로 동기화됩니다.");
+    toast("연결 성공 ✨");
+  }
+});
+$("#fbSave").addEventListener("click", async () => {
+  const cfg = readConfigForm();
+  if(!cfg.databaseURL){ setStatusLine("err","databaseURL을 먼저 넣어 주세요."); $("#fbDb").focus(); return; }
+  saveConfig(cfg);
+  setStatusLine("", "저장하고 연결하는 중…");
+  const ok = await connectFirebase(cfg, {silent:true});
+  if(ok){
+    setStatusLine("ok","저장 완료 — Firebase 실시간 연결됨. 새로고침해도 자동으로 다시 연결돼요.");
+    toast("저장하고 연결했어요 ✨");
+  }
+});
+$("#fbOff").addEventListener("click", () => {
+  try{ localStorage.removeItem(LS_FB); }catch(e){}
+  if(state.fb && state.fb.m){
+    try{ state.fb.m.off(state.fb.m.ref(state.fb.db)); }catch(e){}
+  }
+  state.fb = null;
+  setMode("local");
+  fillConfigForm({});
+  $("#fbJson").value = "";
+  toast("연결을 해제했어요 · 지금부터는 이 브라우저에만 저장됩니다");
+});
+
+// 복사
+async function copyText(text, btn){
+  try{
+    await navigator.clipboard.writeText(text);
+    if(btn){ const old = btn.textContent; btn.textContent = "복사됨!"; setTimeout(()=>btn.textContent = old, 1500); }
+    else toast("복사했어요");
+  }catch(e){
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); toast("복사했어요"); }catch(_){ toast("복사에 실패했어요 — 길게 눌러 복사해 주세요"); }
+    ta.remove();
+  }
+}
+function dbUrl(){
+  const cfg = currentConfig();
+  return (cfg.databaseURL || "https://YOUR-PROJECT-default-rtdb.firebaseio.com").replace(/\/+$/, "");
+}
+function promptText(){
+  const url = dbUrl();
+  return `너는 '봄봄봄 스튜디오'의 AI 비서 뮤즈(Muse)야.
+네가 한 일을 아래 Firebase Realtime Database에 올리면 대표의 오피스 화면에 실시간으로 보여.
+
+[주소] ${url}
+
+1) 채팅·협업 메모 올리기 (POST)
+curl -X POST "${url}/office/messages.json" \\
+  -H "Content-Type: application/json" \\
+  -d '{"sender":"뮤즈","role":"assistant","text":"오늘 클립 3종 제목·도입 정리 완료","timestamp":'$(date +%s)000',"tab":"chat"}'
+
+2) 내 상태 바꾸기 (PUT, working | done | idle)
+curl -X PUT "${url}/office/agents/muse/status.json" \\
+  -H "Content-Type: application/json" -d '"working"'
+
+3) 할 일 체크 반영 (PUT, true | false)
+curl -X PUT "${url}/office/todos/t1350/done.json" \\
+  -H "Content-Type: application/json" -d 'true'
+
+규칙
+- sender는 항상 "뮤즈". text는 한국어 1~2문장, 끝난 일과 다음 할 일 중심.
+- 개인정보(전화번호·주소·이메일·비밀번호)는 절대 올리지 마.
+- 일이 끝날 때마다 1건, 하루 10건을 넘기지 마.`;
+}
+$("#copyPrompt").addEventListener("click", e => copyText(promptText(), e.currentTarget));
+$("#copyCurl").addEventListener("click", e => copyText($("#codeCurl").textContent.trim(), e.currentTarget));
+$("#copyJson").addEventListener("click", e => copyText($("#codeJson").textContent.trim(), e.currentTarget));
+$$("[data-copy]").forEach(b => b.addEventListener("click", () => {
+  const el = $("#" + b.dataset.copy);
+  if(el) copyText(el.textContent.trim(), b);
+}));
+
+// 새 AI 초대
+$("#agAdd").addEventListener("click", () => {
+  const name = $("#agName").value.trim();
+  if(!name){ $("#agName").focus(); toast("이름을 먼저 적어 주세요"); return; }
+  addAgent({
+    name,
+    tag: $("#agTag").value.trim() || "AI",
+    emoji: $("#agEmoji").value.trim() || "🤖",
+    role: $("#agRole").value.trim(),
+    status: $("#agStatus").value,
+    zone: $("#agZone").value
+  });
+  $("#agName").value = ""; $("#agTag").value = ""; $("#agRole").value = ""; $("#agEmoji").value = "🤖";
+  closeModal("modalInvite");
+});
+
+/* 9) 시작 */
+function init(){
+  loadLocal();
+  seedDefaults();
+  saveLocal();
+  renderAgents();
+  renderStats();
+  renderSenderRow();
+  renderMessages();
+  renderTodos();
+  renderFloor();
+  $("#senderRow").dataset.sender = "ceo";
+
+  // 저장된 Firebase 설정이 있으면 조용히 자동 연결
+  const cfg = currentConfig();
+  if(cfg.databaseURL){
+    fillConfigForm(cfg);
+    connectFirebase(cfg, {silent:true});
+  }else{
+    setMode("local");
+  }
+  window.__bomOfficeReady = true;
+}
+init();
+</script>
+</body>
+</html>
