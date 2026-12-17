@@ -1327,7 +1327,7 @@ function renderTodos(){
   $("#progressTxt").textContent = `${done} / ${state.todos.length} 완료`;
   $("#turnCount").textContent = state.todos.filter(t => !t.done).length;
   $("#floorTurn").textContent = state.todos.filter(t => !t.done).length;
-  wrap.innerHTML = state.todos.map(t => `
+  wrap.innerHTML = [...state.todos].sort((a,b) => (a.order || 0) - (b.order || 0)).map(t => `
     <label class="todo ${t.done ? "done" : ""}" data-id="${esc(t.id)}">
       <input type="checkbox" ${t.done ? "checked" : ""} data-id="${esc(t.id)}" />
       <span class="tick"></span>
@@ -1374,7 +1374,7 @@ function toggleTodo(id, done){
 
 function addTodo(title){
   const id = "t" + uid();
-  const todo = { id, title, meta:"대표실에서 직접 추가", due:"", done:false };
+  const todo = { id, title, meta:"대표실에서 직접 추가", due:"", done:false, order: Date.now() };
   state.todos.push(todo);
   if(state.mode === "firebase") fbWrite(`office/todos/${id}`, todo);
   saveLocal(); renderTodos(); renderStats(); renderFloor();
