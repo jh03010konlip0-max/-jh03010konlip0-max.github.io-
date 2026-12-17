@@ -1189,7 +1189,8 @@ function bindFirebase(m, db){
     }));
     if(list.length){
       const ORDER = { soopi:0, muse:1, claude:2 };
-      state.agents = list.sort((a,b) => (ORDER[a.id] ?? 9) - (ORDER[b.id] ?? 9) || a.name.localeCompare(b.name, "ko"));
+      const ord = id => (Object.prototype.hasOwnProperty.call(ORDER, id) ? ORDER[id] : 9);
+      state.agents = list.sort((a,b) => ord(a.id) - ord(b.id) || a.name.localeCompare(b.name, "ko"));
       saveLocal(); renderAgents(); renderStats(); renderSenderRow(); renderFloor();
     }
   });
