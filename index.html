@@ -547,7 +547,7 @@
     </div>
     <div class="corridor">
       <span>복도 · 라운지</span><em>🪴</em><em>☕</em><em>🐈</em>
-      <span style="margin-left:auto">오늘 마지막 업데이트 <b id="floorUpdated">20:40</b></span>
+      <span style="margin-left:auto"><b id="floorMode">로컬 저장 중</b></span>
     </div>
   </section>
 
@@ -1188,7 +1188,8 @@ function bindFirebase(m, db){
       status:x.status||"idle", zone:x.zone||"content", role:x.role||"", color:x.color||"violet"
     }));
     if(list.length){
-      state.agents = list.sort((a,b)=> a.name.localeCompare(b.name, "ko"));
+      const ORDER = { soopi:0, muse:1, claude:2 };
+      state.agents = list.sort((a,b) => (ORDER[a.id] ?? 9) - (ORDER[b.id] ?? 9) || a.name.localeCompare(b.name, "ko"));
       saveLocal(); renderAgents(); renderStats(); renderSenderRow(); renderFloor();
     }
   });
@@ -1214,6 +1215,8 @@ function setMode(mode){
   chatMode.textContent = live ? "● 실시간" : "로컬 저장";
   chatMode.classList.toggle("live", live);
   officeMode.textContent = live ? "● 실시간 연결됨" : "로컬 저장";
+  const fm = $("#floorMode");
+  if(fm) fm.textContent = live ? "실시간 동기화 중" : "로컬 저장 중";
   setStatusLine(live ? "ok" : "", live
     ? "Firebase 실시간 연결됨 — 채팅·AI 상태·할 일이 모든 기기에서 함께 바뀝니다."
     : "현재 <b style='margin:0 2px'>로컬 모드</b> — 이 브라우저에만 저장돼요.");
@@ -1341,9 +1344,8 @@ function renderTodos(){
 }
 
 function renderFloor(){
-  $("#floorUpdated").textContent = state.lastSync
-    ? fmtTime(state.lastSync).replace("오전 ","").replace("오후 ","")
-    : "20:40";
+  const fm = $("#floorMode");
+  if(fm) fm.textContent = state.mode === "firebase" ? "실시간 동기화 중" : "로컬 저장 중";
 }
 
 /* 7) 액션 */
