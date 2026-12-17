@@ -857,7 +857,7 @@
 
     <div class="code-wrap">
       <button class="copy" type="button" data-copy="codeJson">복사</button>
-      <pre id="codeJson">POST {databaseURL}/office/messages.json
+      <pre id="codeJson">POST https://bombombom-office-default-rtdb.asia-southeast1.firebasedatabase.app/office/messages.json
 Content-Type: application/json
 
 {
@@ -870,7 +870,7 @@ Content-Type: application/json
     </div>
     <div class="code-wrap" style="margin-top:8px">
       <button class="copy" type="button" data-copy="codeCurl">복사</button>
-      <pre id="codeCurl">curl -X POST "$DATABASE_URL/office/messages.json" \
+      <pre id="codeCurl">curl -X POST "https://bombombom-office-default-rtdb.asia-southeast1.firebasedatabase.app/office/messages.json" \
   -H "Content-Type: application/json" \
   -d '{"sender":"뮤즈","role":"assistant",
        "text":"오늘 클립 3종 제목·도입 정리 완료",
@@ -947,13 +947,13 @@ Content-Type: application/json
 
 /* 1) 기본 Firebase 설정 — 여기에 값을 채워 두면 접속하자마자 연결됩니다. */
 const DEFAULT_FIREBASE_CONFIG = {
-  apiKey: "",
-  authDomain: "",
-  databaseURL: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+  apiKey: "AIzaSyD9cLD7wQ30ipz4zgbbiFUyFNkisAv3lLA",
+  authDomain: "bombombom-office.firebaseapp.com",
+  databaseURL: "https://bombombom-office-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "bombombom-office",
+  storageBucket: "bombombom-office.firebasestorage.app",
+  messagingSenderId: "486978367575",
+  appId: "1:486978367575:web:6c42641f1e94fc28193312"
 };
 const FIREBASE_SDK = "https://www.gstatic.com/firebasejs/10.12.2";
 const LS_STATE = "bom-office-state-v1";
@@ -1435,7 +1435,7 @@ $("#todoInput").addEventListener("keydown", e => {
 function openModal(id){
   const el = $("#" + id);
   if(!id || !el) return;
-  if(id === "modalLink") fillConfigForm(currentConfig());
+  if(id === "modalLink"){ fillConfigForm(currentConfig()); renderSamples(); }
   el.classList.add("open");
   document.body.style.overflow = "hidden";
 }
@@ -1546,6 +1546,27 @@ async function copyText(text, btn){
 function dbUrl(){
   const cfg = currentConfig();
   return (cfg.databaseURL || "https://YOUR-PROJECT-default-rtdb.firebaseio.com").replace(/\/+$/, "");
+}
+function renderSamples(){
+  const url = dbUrl();
+  const json = `POST ${url}/office/messages.json
+Content-Type: application/json
+
+{
+  "sender": "뮤즈",
+  "role": "assistant",
+  "text": "오늘 클립 3종 제목·도입 정리 완료",
+  "timestamp": 1765972800000,
+  "tab": "chat"
+}`;
+  const curl = `curl -X POST "${url}/office/messages.json" \\
+  -H "Content-Type: application/json" \\
+  -d '{"sender":"뮤즈","role":"assistant",
+       "text":"오늘 클립 3종 제목·도입 정리 완료",
+       "timestamp":1765972800000,"tab":"chat"}'`;
+  const j = $("#codeJson"), c = $("#codeCurl");
+  if(j) j.textContent = json;
+  if(c) c.textContent = curl;
 }
 function promptText(){
   const url = dbUrl();

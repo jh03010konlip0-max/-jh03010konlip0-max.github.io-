@@ -36,8 +36,10 @@ curl -X PUT "$DATABASE_URL/office/agents/muse/status.json" \
   -H "Content-Type: application/json" -d '"working"'
 ```
 
-`index.html` 상단의 `DEFAULT_FIREBASE_CONFIG`를 채워 두면 접속 즉시 자동 연결됩니다.
-(웹 앱의 `apiKey`는 공개되어도 되는 식별자이지만, **Realtime Database 보안 규칙은 반드시 먼저 설정**하세요.)
+`index.html` 상단의 `DEFAULT_FIREBASE_CONFIG`에 Firebase 웹 앱 `bombombom-office`의 설정이 들어 있어,
+접속하면 바로 Realtime Database(`bombombom-office-default-rtdb.asia-southeast1.firebasedatabase.app`)에 연결됩니다.
+(웹 앱의 `apiKey`는 공개되어도 되는 식별자이지만, **Realtime Database 보안 규칙은 반드시 먼저 설정**하세요.
+규칙을 `read`/`write` 모두 허용으로 두면 주소를 아는 누구나 읽고 쓸 수 있습니다.)
 
 ## 개인정보
 
