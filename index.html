@@ -847,8 +847,12 @@
     </div>
 
     <div class="divider"></div>
-    <div class="sub-head">2. 뮤즈(Muse) 실시간 연동 <span>복사해서 지시</span></div>
-    <p style="font-size:11.5px;color:#7c7297;margin:2px 0 0;line-height:1.6">
+    <div class="sub-head">2. AI 비서별 실시간 연동 <span>복사해서 지시</span></div>
+    <div class="chip-row" id="linkAgentRow" role="group" aria-label="연동할 AI 선택" style="margin-top:4px">
+      <button class="sel active" type="button" data-link-agent="muse" aria-pressed="true">뮤즈 (Muse)</button>
+      <button class="sel" type="button" data-link-agent="claude" aria-pressed="false">클로드 (Claude)</button>
+    </div>
+    <p style="font-size:11.5px;color:#7c7297;margin:2px 0 0;line-height:1.6" id="linkAgentDesc">
       아래 프롬프트를 뮤즈에게 그대로 붙여넣으면, 뮤즈가 REST API로 채팅·상태·할 일을 이 오피스에 바로 올려요.
     </p>
     <div class="modal-actions">
@@ -879,7 +883,7 @@ Content-Type: application/json
        "timestamp":1765972800000,"tab":"chat"}'</pre>
     </div>
     <div class="note">
-      상태는 <code>office/agents/muse/status</code>에 <code>"working"</code>·<code>"done"</code>·<code>"idle"</code>,
+      상태는 <code id="statusPathCode">office/agents/muse/status</code>에 <code>"working"</code>·<code>"done"</code>·<code>"idle"</code>,
       할 일 체크는 <code>office/todos/&lt;id&gt;/done</code>에 <code>true</code>/<code>false</code>로 바로 반영돼요.
     </div>
   </div>
@@ -1552,13 +1556,36 @@ function dbUrl(){
   const cfg = currentConfig();
   return (cfg.databaseURL || "https://YOUR-PROJECT-default-rtdb.firebaseio.com").replace(/\/+$/, "");
 }
+/* AI 연동 — 대상 AI(뮤즈·클로드) 선택 */
+const LS_LINK_AGENT = "bombombom-office:linkAgent";
+const LINK_AGENTS = {
+  muse: {
+    id: "muse",
+    name: "뮤즈",
+    sender: "뮤즈",
+    statusPath: "office/agents/muse/status",
+    desc: "아래 프롬프트를 뮤즈에게 그대로 붙여넣으면, 뮤즈가 REST API로 채팅·상태·할 일을 이 오피스에 바로 올려요."
+  },
+  claude: {
+    id: "claude",
+    name: "클로드",
+    sender: "클로드",
+    statusPath: "office/agents/claude/status",
+    desc: "아래 프롬프트를 클로드에게 그대로 붙여넣으면, 클로드는 Claude Code 같은 도구에서는 curl로 바로 올리고, 일반 채팅창에서는 복사할 JSON·한 줄 보고를 출력해요."
+  }
+};
+let linkAgent = "muse";
+try{ if(localStorage.getItem(LS_LINK_AGENT) === "claude") linkAgent = "claude"; }catch(e){}
+function currentLinkAgent(){ return LINK_AGENTS[linkAgent] || LINK_AGENTS.muse; }
+
 function renderSamples(){
   const url = dbUrl();
+  const a = currentLinkAgent();
   const json = `POST ${url}/office/messages.json
 Content-Type: application/json
 
 {
-  "sender": "뮤즈",
+  "sender": "${a.sender}",
   "role": "assistant",
   "text": "오늘 클립 3종 제목·도입 정리 완료",
   "timestamp": 1765972800000,
@@ -1566,15 +1593,51 @@ Content-Type: application/json
 }`;
   const curl = `curl -X POST "${url}/office/messages.json" \\
   -H "Content-Type: application/json" \\
-  -d '{"sender":"뮤즈","role":"assistant",
+  -d '{"sender":"${a.sender}","role":"assistant",
        "text":"오늘 클립 3종 제목·도입 정리 완료",
        "timestamp":1765972800000,"tab":"chat"}'`;
   const j = $("#codeJson"), c = $("#codeCurl");
   if(j) j.textContent = json;
   if(c) c.textContent = curl;
+  const desc = $("#linkAgentDesc");
+  if(desc) desc.textContent = a.desc;
+  const pathEl = $("#statusPathCode");
+  if(pathEl) pathEl.textContent = a.statusPath;
+  $$("#linkAgentRow .sel").forEach(btn => {
+    const on = btn.dataset.linkAgent === a.id;
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+  });
 }
 function promptText(){
   const url = dbUrl();
+  const a = currentLinkAgent();
+  if(a.id === "claude"){
+    return `너는 '봄봄봄 스튜디오'의 AI 비서 클로드(Claude)야.
+네가 한 일을 아래 Firebase Realtime Database에 올리면 대표의 오피스 화면에 실시간으로 보여.
+
+[주소] ${url}
+
+도구/터미널(Claude Code 등)을 쓸 수 있을 때는 아래 curl로 바로 올리고, 일반 채팅창이라 외부 전송이 안 될 때는 같은 JSON 또는 한 줄 보고 문구를 출력해 대표가 복사할 수 있게 해 줘.
+
+1) 채팅·협업 메모 올리기 (POST)
+curl -X POST "${url}/office/messages.json" \\
+  -H "Content-Type: application/json" \\
+  -d '{"sender":"클로드","role":"assistant","text":"오늘 클립 3종 제목·도입 정리 완료","timestamp":'$(date +%s)000',"tab":"chat"}'
+
+2) 내 상태 바꾸기 (PUT, working | done | idle)
+curl -X PUT "${url}/office/agents/claude/status.json" \\
+  -H "Content-Type: application/json" -d '"working"'
+
+3) 할 일 체크 반영 (PUT, true | false)
+curl -X PUT "${url}/office/todos/t1350/done.json" \\
+  -H "Content-Type: application/json" -d 'true'
+
+규칙
+- sender는 항상 "클로드". text는 한국어 1~2문장, 끝난 일과 다음 할 일 중심.
+- 개인정보(전화번호·주소·이메일·비밀번호)는 절대 올리지 마.
+- 일이 끝날 때마다 1건, 하루 10건을 넘기지 마.`;
+  }
   return `너는 '봄봄봄 스튜디오'의 AI 비서 뮤즈(Muse)야.
 네가 한 일을 아래 Firebase Realtime Database에 올리면 대표의 오피스 화면에 실시간으로 보여.
 
@@ -1598,6 +1661,13 @@ curl -X PUT "${url}/office/todos/t1350/done.json" \\
 - 개인정보(전화번호·주소·이메일·비밀번호)는 절대 올리지 마.
 - 일이 끝날 때마다 1건, 하루 10건을 넘기지 마.`;
 }
+$$("#linkAgentRow .sel").forEach(btn => {
+  btn.addEventListener("click", () => {
+    linkAgent = btn.dataset.linkAgent === "claude" ? "claude" : "muse";
+    try{ localStorage.setItem(LS_LINK_AGENT, linkAgent); }catch(e){}
+    renderSamples();
+  });
+});
 $("#copyPrompt").addEventListener("click", e => copyText(promptText(), e.currentTarget));
 $("#copyCurl").addEventListener("click", e => copyText($("#codeCurl").textContent.trim(), e.currentTarget));
 $("#copyJson").addEventListener("click", e => copyText($("#codeJson").textContent.trim(), e.currentTarget));
