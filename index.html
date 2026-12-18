@@ -1461,10 +1461,10 @@ function addMessage(sender, text, image=""){
   const msg = { id: uid(), sender, text: text || "", timestamp };
   if(img) msg.image = img;
   if(state.mode === "firebase"){
+    // 실시간 리스너(onValue)가 서버 목록으로 state.messages를 갈아 끼우므로 여기서 또 넣지 않는다(중복 방지)
     const payload = { sender, text: text || "", timestamp };
     if(img) payload.image = img;
     fbWrite("office/messages", payload, "push");
-    state.messages.push(msg);
   }else{
     state.messages.push(msg);
     saveLocal();
