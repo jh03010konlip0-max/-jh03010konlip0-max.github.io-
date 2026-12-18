@@ -235,6 +235,14 @@
     box-shadow:0 8px 16px -18px rgba(80,50,140,.8);
   }
   .bubble.mine{background:linear-gradient(155deg,#fffdf9,#fff3ea);border-color:rgba(255,235,215,.95)}
+  .bubble.has-img{white-space:normal;padding:5px}
+  .bubble.has-img .bubble-text{display:block;white-space:pre-wrap;padding:7px 9px 4px}
+  .bubble-img{
+    display:block;width:100%;max-width:240px;height:auto;max-height:280px;object-fit:cover;
+    border-radius:12px;cursor:zoom-in;background:#efeaf8;border:0;padding:0;
+  }
+  .bubble-img:hover{filter:brightness(.97)}
+  .bubble-img:focus-visible{outline:2px solid rgba(143,116,240,.7);outline-offset:2px}
   .msg-time{font-size:10px;color:#ada5bf;margin-top:5px;font-weight:600}
   .compose{padding:12px 18px 16px;border-top:1px solid var(--line);background:rgba(255,255,255,.35)}
   .chip-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:7px}
@@ -249,13 +257,13 @@
   }
   .quick:hover{background:#fff;color:#5f5578}
   .input-row{display:flex;gap:8px;align-items:center;margin-top:6px}
-  .input-row input{
+  .input-row input:not([type="file"]){
     flex:1;min-width:0;border:1px solid rgba(150,130,200,.28);background:rgba(255,255,255,.92);
     border-radius:999px;padding:11px 16px;font-size:12.5px;font-family:inherit;color:#453b63;outline:none;
     transition:border-color .2s,box-shadow .2s;
   }
-  .input-row input::placeholder{color:#b3abc4}
-  .input-row input:focus{border-color:rgba(143,116,240,.6);box-shadow:0 0 0 4px rgba(143,116,240,.12)}
+  .input-row input:not([type="file"])::placeholder{color:#b3abc4}
+  .input-row input:not([type="file"]):focus{border-color:rgba(143,116,240,.6);box-shadow:0 0 0 4px rgba(143,116,240,.12)}
   .send{
     flex:none;border:none;border-radius:999px;padding:11px 20px;font-size:12.5px;font-weight:800;color:#fff;cursor:pointer;
     background:linear-gradient(135deg,#a98bf7,#e096d9);font-family:inherit;
@@ -263,6 +271,36 @@
   }
   .send:hover{transform:translateY(-1px);filter:brightness(1.03)}
   .send:active{transform:none}
+  .send:disabled{opacity:.45;cursor:not-allowed;transform:none;filter:none;box-shadow:none}
+  .attach{
+    flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line-strong);
+    background:rgba(255,255,255,.9);color:#6b5a8f;font-size:17px;line-height:1;cursor:pointer;
+    display:grid;place-items:center;padding:0;font-family:inherit;
+    transition:transform .15s ease,box-shadow .2s ease,background .2s ease;
+  }
+  .attach:hover{transform:translateY(-1px);background:#fff;box-shadow:0 10px 20px -16px rgba(100,70,170,.9)}
+  .attach:active{transform:none}
+  .attach.busy{opacity:.55;cursor:progress}
+  .img-input{
+    position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;
+    clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;
+  }
+  .attach-preview{
+    display:flex;align-items:center;gap:10px;margin-top:8px;padding:7px 9px;border-radius:16px;
+    background:rgba(255,255,255,.8);border:1px solid var(--line);
+  }
+  .attach-preview[hidden]{display:none}
+  .attach-preview img{
+    width:52px;height:52px;object-fit:cover;border-radius:10px;flex:none;background:#efeaf8;cursor:zoom-in;
+    box-shadow:0 6px 12px -10px rgba(80,50,140,.8);
+  }
+  .attach-meta{flex:1;min-width:0;font-size:10.5px;color:#8c84a4;font-weight:600;line-height:1.5}
+  .attach-meta b{display:block;font-size:11px;color:#5f5578;font-weight:800}
+  .attach-remove{
+    flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line-strong);background:#fff;
+    color:#8c84a4;font-size:13px;line-height:1;display:grid;place-items:center;cursor:pointer;font-family:inherit;
+  }
+  .attach-remove:hover{color:#b5486a;border-color:rgba(240,130,150,.5)}
 
   /* ---------- generic content cards ---------- */
   .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
@@ -363,6 +401,16 @@
     display:none;align-items:center;justify-content:center;padding:18px;
   }
   .modal-backdrop.open{display:flex;animation:fade .2s ease}
+  .modal-backdrop.lightbox{background:rgba(38,28,62,.72)}
+  .lightbox-panel{position:relative;max-width:min(94vw,920px);max-height:92vh;display:flex;align-items:center;justify-content:center}
+  .lightbox-panel img{
+    display:block;max-width:100%;max-height:88vh;border-radius:18px;background:#fff;
+    box-shadow:0 40px 80px -36px rgba(30,15,60,.75);
+  }
+  .lightbox-panel .close{
+    position:absolute;top:-12px;right:-10px;width:34px;height:34px;background:#fff;color:#5f5578;
+    box-shadow:0 10px 20px -12px rgba(40,20,80,.7);z-index:1;
+  }
   .modal{
     width:100%;max-width:560px;max-height:88vh;overflow-y:auto;border-radius:26px;background:#fdfbff;
     border:1px solid rgba(255,255,255,.95);box-shadow:0 40px 80px -40px rgba(50,30,90,.65);padding:24px 24px 22px;
@@ -572,9 +620,16 @@
         <button class="quick" type="button" data-quick="인수인계 확인">인수인계 확인</button>
         <button class="quick" type="button" data-quick="수고했어요 🌸">수고했어요 🌸</button>
       </div>
+      <div class="attach-preview" id="attachPreview" hidden>
+        <img id="attachThumb" alt="첨부 사진 미리보기" />
+        <div class="attach-meta" id="attachMeta"></div>
+        <button class="attach-remove" id="attachRemove" type="button" aria-label="첨부한 사진 제거">×</button>
+      </div>
       <div class="input-row">
+        <button class="attach" id="attachBtn" type="button" aria-label="사진 첨부" title="사진 첨부">📷</button>
+        <input class="img-input" id="imgInput" type="file" accept="image/*" aria-label="사진 선택" />
         <input id="msgInput" type="text" maxlength="500" placeholder="선택한 직원/대표님 이름으로 협업 메모를 남기세요" autocomplete="off" />
-        <button class="send" id="sendBtn" type="button">올리기</button>
+        <button class="send" id="sendBtn" type="button" disabled>올리기</button>
       </div>
     </div>
   </section>
@@ -945,6 +1000,14 @@ Content-Type: application/json
   </div>
 </div>
 
+<!-- 사진 크게 보기 라이트박스 -->
+<div class="modal-backdrop lightbox" id="modalLightbox" role="dialog" aria-modal="true" aria-label="첨부 사진 크게 보기">
+  <div class="lightbox-panel">
+    <button class="close" type="button" data-close="modalLightbox" aria-label="닫기">✕</button>
+    <img id="lightboxImg" alt="첨부 사진 크게 보기" />
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status"></div>
 
 <script type="module">
@@ -1145,7 +1208,11 @@ const withTimeout = (p, ms) => Promise.race([p, new Promise((_,rej)=>setTimeout(
 
 function objFromMessages(list){
   const out = {};
-  list.forEach((m,i)=>{ out[m.id || ("s"+i)] = {sender:m.sender, text:m.text, timestamp:m.timestamp}; });
+  list.forEach((m,i)=>{
+    const o = {sender:m.sender, text:m.text, timestamp:m.timestamp};
+    if(m.image) o.image = m.image;
+    out[m.id || ("s"+i)] = o;
+  });
   return out;
 }
 function objFromAgents(list){
@@ -1199,8 +1266,12 @@ function bindFirebase(m, db){
     const v = snap.val();
     if(!v) return;
     state.messages = Object.entries(v)
-      .map(([id, x]) => ({ id, sender:x.sender || "soopi", text:x.text || "", timestamp: Number(x.timestamp) || Date.now() }))
-      .filter(x => x.text)
+      .map(([id, x]) => ({
+        id, sender:x.sender || "soopi", text:x.text || "",
+        image: safeImageSrc(x.image),
+        timestamp: Number(x.timestamp) || Date.now()
+      }))
+      .filter(x => x.text || x.image)
       .sort((a,b) => a.timestamp - b.timestamp);
     saveLocal(); renderMessages(); renderStats();
     state.lastSync = new Date();
@@ -1329,11 +1400,15 @@ function renderMessages(){
       lastDay = dayKey(d);
     }
     const p = personFor(m.sender);
+    const imgSrc = safeImageSrc(m.image);
+    const bubbleInner = (imgSrc
+      ? `<img class="bubble-img" src="${esc(imgSrc)}" alt="첨부한 사진" data-msg-id="${esc(m.id)}" role="button" tabindex="0" />`
+      : "") + (m.text ? (imgSrc ? `<span class="bubble-text">${esc(m.text)}</span>` : esc(m.text)) : "");
     html += `<div class="msg">
       <div class="av av-${esc(p.color)}">${esc(p.initial)}</div>
       <div class="msg-body">
         <div class="msg-name">${esc(p.name)}${p.tag ? ` <span class="msg-tag">${esc(p.tag)}</span>` : ""}</div>
-        <div class="bubble ${m.sender==="ceo"?"mine":""}">${esc(m.text)}</div>
+        <div class="bubble ${m.sender==="ceo"?"mine":""}${imgSrc?" has-img":""}">${bubbleInner}</div>
         <div class="msg-time">${fmtTime(d)}</div>
       </div>
     </div>`;
@@ -1375,13 +1450,23 @@ function renderFloor(){
 }
 
 /* 7) 액션 */
-function addMessage(sender, text){
+function safeImageSrc(v){
+  if(typeof v !== "string") return "";
+  const s = v.trim();
+  return /^(data:image\/(jpeg|jpg|png|webp|gif);base64,|https?:\/\/)/i.test(s) ? s : "";
+}
+function addMessage(sender, text, image=""){
   const timestamp = Date.now();
+  const img = safeImageSrc(image);
+  const msg = { id: uid(), sender, text: text || "", timestamp };
+  if(img) msg.image = img;
   if(state.mode === "firebase"){
-    fbWrite("office/messages", {sender, text, timestamp}, "push");
-    state.messages.push({ id: uid(), sender, text, timestamp });
+    const payload = { sender, text: text || "", timestamp };
+    if(img) payload.image = img;
+    fbWrite("office/messages", payload, "push");
+    state.messages.push(msg);
   }else{
-    state.messages.push({ id: uid(), sender, text, timestamp });
+    state.messages.push(msg);
     saveLocal();
   }
   renderMessages(); renderStats();
@@ -1428,24 +1513,139 @@ function switchTab(name){
 $$(".tab").forEach(t => t.addEventListener("click", () => switchTab(t.dataset.tab)));
 $$(".room").forEach(r => r.addEventListener("click", () => switchTab(r.dataset.go)));
 
-// 채팅 전송
+// 채팅 전송 + 사진 첨부
+const IMG_MAX_SIDE = 800;
+const IMG_QUALITY = 0.75;
+let pendingImage = "";
+
+function dataUrlBytes(dataUrl){
+  const i = dataUrl.indexOf(",");
+  return i < 0 ? 0 : Math.round((dataUrl.length - i - 1) * 3 / 4);
+}
+function fmtBytes(n){
+  if(n >= 1024 * 1024) return (n / 1024 / 1024).toFixed(1) + "MB";
+  return Math.max(1, Math.round(n / 1024)) + "KB";
+}
+function updateSendState(){
+  const text = ($("#msgInput").value || "").trim();
+  $("#sendBtn").disabled = !text && !pendingImage;
+}
+function setPendingImage(dataUrl){
+  pendingImage = dataUrl || "";
+  const box = $("#attachPreview");
+  const thumb = $("#attachThumb");
+  const meta = $("#attachMeta");
+  if(pendingImage){
+    thumb.src = pendingImage;
+    meta.innerHTML = `<b>사진 첨부됨 · ${fmtBytes(dataUrlBytes(pendingImage))}</b>800px 이하로 자동 압축했어요`;
+    box.hidden = false;
+  }else{
+    thumb.removeAttribute("src");
+    meta.innerHTML = "";
+    box.hidden = true;
+  }
+  updateSendState();
+}
+function loadImageFile(file){
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("이미지를 열지 못했어요")); };
+    img.src = url;
+  });
+}
+function resizeImageToDataUrl(img){
+  const w = img.naturalWidth || img.width;
+  const h = img.naturalHeight || img.height;
+  if(!w || !h) throw new Error("이미지 크기를 읽지 못했어요");
+  const scale = Math.min(1, IMG_MAX_SIDE / Math.max(w, h));
+  const cw = Math.max(1, Math.round(w * scale));
+  const ch = Math.max(1, Math.round(h * scale));
+  const canvas = document.createElement("canvas");
+  canvas.width = cw;
+  canvas.height = ch;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, cw, ch);
+  ctx.drawImage(img, 0, 0, cw, ch);
+  return { dataUrl: canvas.toDataURL("image/jpeg", IMG_QUALITY), width: cw, height: ch };
+}
+async function fileToCompressedImage(file){
+  if(!file || !/^image\//.test(file.type || "")) throw new Error("사진 파일만 첨부할 수 있어요");
+  const img = await loadImageFile(file);
+  return resizeImageToDataUrl(img);
+}
+function openLightbox(src, alt){
+  const s = safeImageSrc(src);
+  if(!s) return;
+  const img = $("#lightboxImg");
+  img.src = s;
+  img.alt = alt || "첨부 사진 크게 보기";
+  openModal("modalLightbox");
+}
+
+$("#attachBtn").addEventListener("click", () => $("#imgInput").click());
+$("#imgInput").addEventListener("change", async () => {
+  const input = $("#imgInput");
+  const file = input.files && input.files[0];
+  if(!file) return;
+  const btn = $("#attachBtn");
+  btn.classList.add("busy");
+  try{
+    const out = await fileToCompressedImage(file);
+    setPendingImage(out.dataUrl);
+    toast(`사진을 첨부했어요 (${out.width}×${out.height})`);
+  }catch(err){
+    toast(err && err.message ? err.message : "사진을 첨부하지 못했어요");
+  }finally{
+    btn.classList.remove("busy");
+    input.value = "";
+  }
+});
+$("#attachRemove").addEventListener("click", () => {
+  setPendingImage("");
+  $("#msgInput").focus();
+});
+$("#attachThumb").addEventListener("click", () => { if(pendingImage) openLightbox(pendingImage, "첨부 사진 미리보기"); });
+
 $("#sendBtn").addEventListener("click", () => {
   const input = $("#msgInput");
   const text = input.value.trim();
-  if(!text){ input.focus(); toast("보낼 메모를 적어 주세요"); return; }
+  const image = pendingImage;
+  if(!text && !image){ input.focus(); toast("보낼 메모나 사진을 첨부해 주세요"); return; }
   const sender = $("#senderRow").dataset.sender || "ceo";
-  addMessage(sender, text);
+  addMessage(sender, text, image);
   input.value = "";
+  setPendingImage("");
+  updateSendState();
   input.focus();
 });
+$("#msgInput").addEventListener("input", updateSendState);
 $("#msgInput").addEventListener("keydown", e => {
   if(e.key === "Enter" && !e.isComposing){ e.preventDefault(); $("#sendBtn").click(); }
 });
 $$(".quick").forEach(q => q.addEventListener("click", () => {
   const input = $("#msgInput");
   input.value = q.dataset.quick;
+  updateSendState();
   input.focus();
 }));
+
+// 말풍선 사진 클릭 → 크게 보기
+$("#feed").addEventListener("click", e => {
+  const img = e.target.closest && e.target.closest(".bubble-img");
+  if(!img) return;
+  const m = state.messages.find(x => x.id === img.dataset.msgId);
+  if(m && m.image) openLightbox(m.image, "첨부 사진 크게 보기");
+});
+$("#feed").addEventListener("keydown", e => {
+  if(e.key !== "Enter" && e.key !== " ") return;
+  const img = e.target.closest && e.target.closest(".bubble-img");
+  if(!img) return;
+  e.preventDefault();
+  img.click();
+});
 
 // 할 일 추가
 $("#todoAdd").addEventListener("click", () => {
@@ -1757,6 +1957,7 @@ function init(){
   renderTodos();
   renderFloor();
   $("#senderRow").dataset.sender = "ceo";
+  updateSendState();
 
   // 저장된 Firebase 설정이 있으면 조용히 자동 연결
   const cfg = currentConfig();

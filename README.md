@@ -7,6 +7,7 @@
 
 - **전체 평면도** — 대표실 · 콘텐츠팀 · 이벤트·체험단 · 재무·살림 (방을 누르면 해당 탭으로 이동)
 - **사내 채팅방** — 발신자(대표/숲이/뮤즈/클로드/챗GPT) 선택, 빠른 문구, 입력한 메모가 바로 피드에 쌓임
+  - 📷 사진 첨부 — 고른 사진은 긴 변 800px·JPEG 0.75로 자동 압축되어 `image`(Data URL)로 함께 올라가고, 말풍선 사진을 누르면 크게 볼 수 있음
 - **대표실** — 대표 확인이 필요한 할 일 체크리스트(진행률 표시, 할 일 추가)
 - **콘텐츠팀** — 유튜브 2채널 · 네이버 클립·블로그 · 인스타그램 · 스레드 현황
 - **이벤트·체험단** — 10·15·20시 설문·경품 응모, 18시 당첨 확인, 1350 1등 하이라이트, 카카오 체험단
@@ -19,7 +20,7 @@
    채팅·AI 상태·할 일이 기기 간에 실시간으로 동기화됩니다. 연결 상태는 배지로 표시됩니다.
 
 ```
-office/messages/{pushId}   { sender, role, text, timestamp, tab }
+office/messages/{pushId}   { sender, role, text, image?, timestamp, tab }
 office/agents/{id}         { name, tag, emoji, status, zone, role, color }
 office/todos/{id}          { title, meta, due, done }
 office/meta                { name, updatedAt }
