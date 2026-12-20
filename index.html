@@ -199,7 +199,7 @@
 
   /* ---------- chat ---------- */
   .chat{padding:0;overflow:hidden}
-  .chat-head{display:flex;align-items:center;gap:11px;padding:15px 18px;border-bottom:1px solid var(--line)}
+  .chat-head{display:flex;align-items:center;flex-wrap:wrap;gap:11px;padding:15px 18px;border-bottom:1px solid var(--line)}
   .hash{
     width:38px;height:38px;border-radius:13px;display:grid;place-items:center;flex:none;color:#fff;font-weight:800;font-size:17px;
     background:linear-gradient(140deg,#b79bf8,#e3a2dd);box-shadow:0 10px 18px -14px rgba(130,90,210,.9);
@@ -209,9 +209,33 @@
   .chat-title span{display:block;font-size:10.5px;color:var(--ink3);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .chat-mode{font-size:10px;font-weight:800;padding:4px 9px;border-radius:999px;background:#efeaf8;color:#7a6f96}
   .chat-mode.live{background:rgba(95,207,169,.16);color:#2c8f6d}
+  .muse-badge{
+    flex:none;display:inline-flex;align-items:center;gap:6px;margin-left:auto;
+    border:1px solid var(--line-strong);background:rgba(255,255,255,.88);color:#7a7196;
+    border-radius:999px;padding:5px 11px;font-size:10.5px;font-weight:800;cursor:pointer;font-family:inherit;
+    white-space:nowrap;transition:transform .15s ease,box-shadow .2s ease,background .2s ease,color .2s ease;
+  }
+  .muse-badge:hover{transform:translateY(-1px);box-shadow:0 10px 20px -16px rgba(100,70,170,.9)}
+  .muse-badge .mb-dot{width:6px;height:6px;border-radius:50%;background:#c9c1dc;flex:none}
+  .muse-badge.on{background:linear-gradient(135deg,rgba(255,232,246,.95),rgba(240,230,255,.92));border-color:rgba(238,159,216,.5);color:#a2487f}
+  .muse-badge.on .mb-dot{background:#5fcfa9;box-shadow:0 0 0 3px rgba(95,207,169,.18)}
+  .muse-badge.paused{background:rgba(255,246,232,.95);border-color:rgba(234,185,95,.45);color:#9a7524}
+  .muse-badge.paused .mb-dot{background:#eab95f}
   .feed{padding:16px 18px 6px;max-height:min(56vh,470px);overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth}
   .feed::-webkit-scrollbar{width:6px}
   .feed::-webkit-scrollbar-thumb{background:rgba(150,130,200,.25);border-radius:99px}
+  .muse-live-bar{
+    display:flex;align-items:center;gap:8px;padding:8px 18px;border-top:1px solid var(--line);
+    background:rgba(255,255,255,.55);font-size:11px;font-weight:700;color:#8a6fc0;line-height:1.5;
+  }
+  .muse-live-bar[hidden]{display:none}
+  .muse-live-bar.err{color:#b5486a;background:rgba(240,130,150,.08)}
+  .typing-dots{display:inline-flex;gap:3px;flex:none}
+  .typing-dots[hidden]{display:none}
+  .typing-dots i{width:5px;height:5px;border-radius:50%;background:#b79bf8;animation:tdot 1.2s infinite ease-in-out}
+  .typing-dots i:nth-child(2){animation-delay:.15s}
+  .typing-dots i:nth-child(3){animation-delay:.3s}
+  @keyframes tdot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-2px)}}
   .day-sep{display:flex;align-items:center;gap:10px;margin:4px 0 14px;color:#a79fbb;font-size:10px;font-weight:700;letter-spacing:.02em}
   .day-sep::before,.day-sep::after{content:'';flex:1;height:1px;background:repeating-linear-gradient(90deg,rgba(150,130,200,.3) 0 4px,transparent 4px 8px)}
   .msg{display:grid;grid-template-columns:32px 1fr;gap:9px;margin-bottom:13px}
@@ -467,6 +491,23 @@
     border-left:3px solid rgba(143,116,240,.35);
   }
   .note b{color:#6b4fd0}
+  .sec-desc{font-size:11.5px;color:#7c7297;margin:2px 0 0;line-height:1.6}
+  .switch-row{
+    display:flex;align-items:center;gap:12px;margin-top:13px;padding:10px 12px;border-radius:14px;
+    background:#fff;border:1px solid rgba(150,130,200,.22);cursor:pointer;
+  }
+  .switch-copy{flex:1;min-width:0}
+  .switch-copy b{display:block;font-size:11.5px;font-weight:800;color:#5f5578}
+  .switch-copy small{display:block;font-size:10px;color:#a49cba;margin-top:2px}
+  .switch-row input{position:absolute;opacity:0;pointer-events:none}
+  .switch{flex:none;position:relative;width:42px;height:24px;border-radius:999px;background:#e4ddf1;transition:background .2s ease}
+  .switch::after{
+    content:'';position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;
+    box-shadow:0 3px 8px -4px rgba(80,50,140,.6);transition:transform .2s ease;
+  }
+  .switch-row input:checked + .switch{background:linear-gradient(135deg,#a98bf7,#e096d9)}
+  .switch-row input:checked + .switch::after{transform:translateX(18px)}
+  .switch-row input:focus-visible + .switch{box-shadow:0 0 0 4px rgba(143,116,240,.2)}
 
   /* ---------- toast ---------- */
   .toast{
@@ -495,6 +536,7 @@
     .feed{max-height:52vh;padding:14px 15px 4px}
     .chat-head{padding:13px 15px}
     .compose{padding:11px 15px 14px}
+    .muse-live-bar{padding:8px 15px}
     .hero-pill{font-size:11px}
   }
   @media (max-width:420px){
@@ -611,8 +653,15 @@
         <span id="chatSub">부서원 3명 · 대표 박주형 · 실장 숲이</span>
       </div>
       <div class="chat-mode" id="chatMode">로컬 저장</div>
+      <button class="muse-badge off" id="museBadge" type="button" title="눌러서 OpenAI API 키를 넣어 주세요">
+        <span class="mb-dot" aria-hidden="true"></span><span id="museBadgeText">🎨 뮤즈 API 미설정</span>
+      </button>
     </div>
     <div class="feed" id="feed" aria-live="polite"></div>
+    <div class="muse-live-bar" id="museTyping" role="status" hidden>
+      <span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span id="museTypingText">뮤즈가 입력 중...</span>
+    </div>
     <div class="compose">
       <div class="chip-row" id="senderRow"></div>
       <div class="chip-row">
@@ -903,7 +952,36 @@
     </div>
 
     <div class="divider"></div>
-    <div class="sub-head">2. AI 비서별 실시간 연동 <span>복사해서 지시</span></div>
+    <div class="sub-head" id="openaiSection">2. 뮤즈 실시간 연결 <span>OpenAI API</span></div>
+    <p class="sec-desc">대표(CEO)로 글을 올리면 뮤즈가 OpenAI API로 바로 답글을 달아요. API 키는 이 브라우저(localStorage)에만 저장되고 소스 코드·Firebase에는 올리지 않아요.</p>
+    <div class="field">
+      <label for="openaiKey">OpenAI API 키</label>
+      <input id="openaiKey" type="password" placeholder="sk-..." autocomplete="off" spellcheck="false" autocapitalize="off" />
+      <div class="hint">platform.openai.com → API keys에서 만든 비밀 키(sk-...)를 붙여넣어 주세요.</div>
+    </div>
+    <div class="field">
+      <label for="openaiModel">모델</label>
+      <select id="openaiModel">
+        <option value="gpt-4o-mini">gpt-4o-mini (기본 · 빠르고 저렴)</option>
+        <option value="gpt-4o">gpt-4o (고품질)</option>
+        <option value="gpt-4.1-mini">gpt-4.1-mini (차세대 경량)</option>
+        <option value="gpt-4.1">gpt-4.1 (차세대 고품질)</option>
+      </select>
+    </div>
+    <label class="switch-row" for="openaiAuto">
+      <span class="switch-copy"><b>대표님 글에 뮤즈 자동 응답</b><small>대표(CEO)로 올린 글에만 답해요 · 키를 넣으면 기본 켜짐</small></span>
+      <input type="checkbox" id="openaiAuto" />
+      <span class="switch" aria-hidden="true"></span>
+    </label>
+    <div class="modal-actions">
+      <button class="btn primary small" id="openaiSave" type="button">키 저장</button>
+      <button class="btn ghost small" id="openaiTest" type="button">키 확인</button>
+      <button class="btn ghost small" id="openaiClear" type="button">키 지우기</button>
+    </div>
+    <div class="status-line" id="openaiStatus">API 키를 넣고 [키 저장]을 누르면 대표님 글에 뮤즈가 바로 답해요</div>
+
+    <div class="divider"></div>
+    <div class="sub-head">3. AI 비서별 실시간 연동 <span>복사해서 지시</span></div>
     <div class="chip-row" id="linkAgentRow" role="group" aria-label="연동할 AI 선택" style="margin-top:4px">
       <button class="sel active" type="button" data-link-agent="muse" aria-pressed="true">뮤즈 (Muse)</button>
       <button class="sel" type="button" data-link-agent="claude" aria-pressed="false">클로드 (Claude)</button>
@@ -1620,6 +1698,8 @@ $("#sendBtn").addEventListener("click", () => {
   setPendingImage("");
   updateSendState();
   input.focus();
+  // 대표(CEO) 글 → 키가 저장돼 있고 자동 응답이 켜져 있으면 뮤즈가 백그라운드에서 답한다
+  if(sender === "ceo") maybeMuseReply(text);
 });
 $("#msgInput").addEventListener("input", updateSendState);
 $("#msgInput").addEventListener("keydown", e => {
@@ -1663,7 +1743,7 @@ $("#todoInput").addEventListener("keydown", e => {
 function openModal(id){
   const el = $("#" + id);
   if(!id || !el) return;
-  if(id === "modalLink"){ fillConfigForm(currentConfig()); renderSamples(); }
+  if(id === "modalLink"){ fillConfigForm(currentConfig()); renderSamples(); fillOpenAiForm(); }
   el.classList.add("open");
   document.body.style.overflow = "hidden";
 }
@@ -1945,6 +2025,276 @@ $("#agAdd").addEventListener("click", () => {
   closeModal("modalInvite");
 });
 
+/* 8-2) 뮤즈 실시간 연결 — OpenAI API (키는 이 브라우저 localStorage에만 저장, 소스·Firebase에 올리지 않음) */
+const LS_OPENAI = "bom-office-openai-v1";
+const OPENAI_CHAT_URL = "https://api.openai.com/v1/chat/completions";
+const OPENAI_MODELS = ["gpt-4o-mini", "gpt-4o", "gpt-4.1-mini", "gpt-4.1"];
+const MUSE_SYSTEM_PROMPT = [
+  "너는 '봄봄봄 스튜디오' 1인 AI 오피스의 콘텐츠·수익화 비서 '뮤즈(Muse)'야.",
+  "- 대표(박주형)에게 한국어 해요체로 다정하고 공손하게, 핵심과 바로 실행할 수 있는 실행안을 1~3문장으로 간결하게 답해.",
+  "- 콘텐츠 기획·제목·카피, 유튜브·네이버 블로그·클립·인스타그램·스레드, 쿠팡 파트너스 수익화, 제휴·체험단에 밝아.",
+  "- 모르는 사실은 지어내지 말고, 확인하거나 실행할 다음 행동을 짧게 제안해.",
+  "- 전화번호·주소·이메일·비밀번호 같은 개인정보는 답변에 적지 말고 요구하지도 마.",
+  "- 답글은 채팅 말풍선에 그대로 뜨니 마크다운 기호(#, *, 백틱, 목록 기호) 없이 자연스러운 문장으로만 써."
+].join("\n");
+
+function loadOpenAiCfg(){
+  let o = {};
+  try{ o = JSON.parse(localStorage.getItem(LS_OPENAI) || "{}") || {}; }catch(e){ o = {}; }
+  const key = typeof o.apiKey === "string" ? o.apiKey.trim() : "";
+  return {
+    apiKey: key,
+    model: OPENAI_MODELS.includes(o.model) ? o.model : "gpt-4o-mini",
+    auto: o.auto === undefined ? true : !!o.auto
+  };
+}
+let museAi = loadOpenAiCfg();
+let musePending = 0;
+let museBarTimer = null;
+
+function museLiveOn(){ return !!(museAi.apiKey && museAi.auto); }
+function maskKey(k){ if(!k) return ""; return k.length <= 8 ? "••••" : k.slice(0,3) + "…" + k.slice(-4); }
+function persistMuseAi(){
+  try{
+    if(museAi.apiKey) localStorage.setItem(LS_OPENAI, JSON.stringify({ apiKey:museAi.apiKey, model:museAi.model, auto:museAi.auto }));
+    else localStorage.removeItem(LS_OPENAI);
+  }catch(e){}
+}
+
+function renderMuseUi(){
+  const badge = $("#museBadge"), txt = $("#museBadgeText");
+  if(badge && txt){
+    badge.classList.remove("on","paused","off");
+    if(museAi.apiKey && museAi.auto){ badge.classList.add("on"); txt.textContent = "🎨 뮤즈 실시간 켜짐"; }
+    else if(museAi.apiKey){ badge.classList.add("paused"); txt.textContent = "🎨 뮤즈 자동응답 꺼짐"; }
+    else { badge.classList.add("off"); txt.textContent = "🎨 뮤즈 API 미설정"; }
+    badge.title = museAi.apiKey ? `OpenAI ${museAi.model} · 키 ${maskKey(museAi.apiKey)} — 눌러서 설정` : "눌러서 OpenAI API 키를 넣어 주세요";
+  }
+  const st = $("#openaiStatus");
+  if(st){
+    if(museAi.apiKey && museAi.auto){
+      st.className = "status-line ok";
+      st.innerHTML = `뮤즈 실시간 <b style="margin:0 2px">켜짐</b> — 대표님 글에 <b style="margin:0 2px">${esc(museAi.model)}</b>(으)로 답해요 · 키 ${esc(maskKey(museAi.apiKey))}`;
+    }else if(museAi.apiKey){
+      st.className = "status-line";
+      st.innerHTML = `키 저장됨(${esc(maskKey(museAi.apiKey))}) · 자동 응답이 꺼져 있어요`;
+    }else{
+      st.className = "status-line";
+      st.textContent = "API 키를 넣고 [키 저장]을 누르면 대표님 글에 뮤즈가 바로 답해요";
+    }
+  }
+}
+function fillOpenAiForm(){
+  const k = $("#openaiKey"); if(!k) return;
+  k.value = museAi.apiKey || "";
+  const sel = $("#openaiModel");
+  if(sel){
+    if(![...sel.options].some(o => o.value === museAi.model)){
+      const opt = document.createElement("option");
+      opt.value = museAi.model; opt.textContent = museAi.model;
+      sel.appendChild(opt);
+    }
+    sel.value = museAi.model;
+  }
+  const auto = $("#openaiAuto"); if(auto) auto.checked = !!museAi.auto;
+  renderMuseUi();
+}
+function openAiErrorText(status, j){
+  const detail = j && j.error && j.error.message ? j.error.message : "";
+  if(status === 401) return "OpenAI API 키가 올바르지 않아요 (401). 🔗 AI 연동에서 키를 다시 확인해 주세요.";
+  if(status === 429) return "OpenAI 사용 한도를 넘었어요 (429). 크레딧·결제 설정을 확인해 주세요.";
+  if(status === 402) return "OpenAI 크레딧이 부족해요 (402). 결제 정보를 확인해 주세요.";
+  if(status === 403) return "이 키로는 접근할 수 없어요 (403).";
+  if(status === 404) return "모델을 찾지 못했어요 (404)" + (detail ? " · " + detail : "") + ". 모델 이름을 확인해 주세요.";
+  if(status >= 500) return `OpenAI 서버가 잠시 불안해요 (${status}). 조금 뒤에 다시 보내 주세요.`;
+  return `OpenAI가 요청을 거절했어요 (${status})` + (detail ? " · " + detail : "");
+}
+
+function showMuseBar(text, isErr){
+  const bar = $("#museTyping");
+  if(!bar) return;
+  clearTimeout(museBarTimer);
+  bar.hidden = false;
+  bar.classList.toggle("err", !!isErr);
+  const dots = $(".typing-dots", bar);
+  if(dots) dots.hidden = !!isErr;
+  const t = $("#museTypingText");
+  if(t) t.textContent = text;
+}
+function hideMuseBar(){
+  const bar = $("#museTyping");
+  if(bar){ bar.hidden = true; bar.classList.remove("err"); }
+  clearTimeout(museBarTimer);
+}
+function updateTypingBar(){
+  if(musePending > 0) showMuseBar(`뮤즈가 입력 중... (${museAi.model})`, false);
+  else hideMuseBar();
+}
+function reportMuseError(msg){
+  toast("🎨 " + msg);
+  if(musePending > 0){ updateTypingBar(); return; }
+  showMuseBar("⚠️ " + msg, true);
+  museBarTimer = setTimeout(() => { if(musePending === 0) hideMuseBar(); }, 8000);
+}
+
+function cleanChatText(t){
+  return String(t || "").replace(/data:image\/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=]+/gi, "[이미지]").trim();
+}
+function speakerName(sender){
+  const s = String(sender || "").trim();
+  if(s === "ceo") return "대표";
+  if(s === "muse" || s === "뮤즈") return "뮤즈";
+  if(s === "soopi") return "숲이";
+  if(s === "claude" || s === "클로드") return "클로드";
+  if(s === "gpt" || s === "챗GPT") return "챗GPT";
+  return s || "알 수 없음";
+}
+function buildMuseRequestMessages(currentText){
+  const ct = cleanChatText(currentText);
+  const list = [...state.messages]
+    .sort((a,b) => (Number(a.timestamp) || 0) - (Number(b.timestamp) || 0))
+    .map(m => ({ sender:m.sender, text: cleanChatText(m.text) }))
+    .filter(m => m.text);            // 이미지(Data URL)는 빼고 텍스트만
+  if(ct){
+    let idx = -1;
+    for(let i = list.length - 1; i >= 0; i--){
+      if(list[i].sender === "ceo" && list[i].text === ct){ idx = i; break; }
+    }
+    if(idx === -1) list.push({ sender:"ceo", text:ct });
+    else { const [cur] = list.splice(idx, 1); list.push(cur); }
+  }
+  const recent = list.slice(ct ? -12 : -11);   // 최근 10~12건 맥락
+  const prior = ct ? recent.slice(0, -1) : recent;
+  const lines = prior.map(m => `- ${speakerName(m.sender)}: ${m.text.length > 400 ? m.text.slice(0, 400) + "…" : m.text}`);
+  const sys = MUSE_SYSTEM_PROMPT + (lines.length ? `\n\n[최근 사내 채팅방 대화 — 오래된 것부터]\n${lines.join("\n")}` : "");
+  return [
+    { role:"system", content: sys },
+    { role:"user", content: ct || "(사진을 올렸어요)" }
+  ];
+}
+
+async function addMuseReply(text){
+  const timestamp = Date.now();
+  const msg = { id: uid(), sender:"뮤즈", text, timestamp };
+  state.messages.push(msg);          // 로컬 state에 먼저 반영해 말풍선을 바로 띄운다
+  saveLocal();
+  renderMessages(); renderStats();
+  if(state.mode === "firebase"){
+    await fbWrite("office/messages", { sender:"뮤즈", role:"assistant", text, timestamp, tab:"chat" }, "push");
+  }
+}
+
+async function requestMuseReply(currentText){
+  if(!museLiveOn()) return;
+  const apiKey = museAi.apiKey, model = museAi.model;
+  let messages;
+  try{ messages = buildMuseRequestMessages(currentText); }
+  catch(e){ messages = [{ role:"system", content: MUSE_SYSTEM_PROMPT }, { role:"user", content: cleanChatText(currentText) || "(사진을 올렸어요)" }]; }
+  musePending++;
+  updateTypingBar();
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 45000);
+  try{
+    const res = await fetch(OPENAI_CHAT_URL, {
+      method:"POST",
+      headers:{ "Content-Type":"application/json", "Authorization":"Bearer " + apiKey },
+      body: JSON.stringify({ model, messages, temperature: 0.7, max_completion_tokens: 320 }),
+      signal: ctrl.signal
+    });
+    let j = null;
+    try{ j = await res.json(); }catch(_){ j = null; }
+    if(!res.ok){
+      musePending = Math.max(0, musePending - 1);
+      reportMuseError(openAiErrorText(res.status, j));
+      return;
+    }
+    const reply = String((j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || "").trim();
+    if(!reply){
+      musePending = Math.max(0, musePending - 1);
+      reportMuseError("뮤즈가 빈 답을 보냈어요. 다시 보내 주세요.");
+      return;
+    }
+    await addMuseReply(reply);
+    musePending = Math.max(0, musePending - 1);
+    updateTypingBar();
+  }catch(err){
+    musePending = Math.max(0, musePending - 1);
+    const aborted = err && err.name === "AbortError";
+    reportMuseError(aborted ? "뮤즈 응답이 늦어져서 기다리기를 멈췄어요. 잠시 뒤 다시 보내 주세요." : "뮤즈 연결에 실패했어요 — 인터넷 연결을 확인해 주세요.");
+  }finally{
+    clearTimeout(timer);
+  }
+}
+function maybeMuseReply(text){
+  if(!museLiveOn()) return;
+  requestMuseReply(text);
+}
+
+$("#museBadge").addEventListener("click", () => {
+  openModal("modalLink");
+  setTimeout(() => { const sec = $("#openaiSection"); if(sec && sec.scrollIntoView) sec.scrollIntoView({block:"start"}); }, 60);
+});
+$("#openaiSave").addEventListener("click", () => {
+  const key = ($("#openaiKey").value || "").trim();
+  const model = $("#openaiModel").value || "gpt-4o-mini";
+  const auto = $("#openaiAuto").checked;
+  const st = $("#openaiStatus");
+  if(!key){
+    if(st){ st.className = "status-line err"; st.textContent = "OpenAI API 키를 먼저 넣어 주세요 (sk-...)."; }
+    $("#openaiKey").focus(); toast("OpenAI API 키를 먼저 넣어 주세요"); return;
+  }
+  if(!/^sk-/.test(key)){
+    if(st){ st.className = "status-line err"; st.textContent = "OpenAI API 키는 보통 sk-로 시작해요. platform.openai.com에서 만든 비밀 키를 넣어 주세요."; }
+    $("#openaiKey").focus(); toast("OpenAI API 키는 sk-로 시작해요"); return;
+  }
+  museAi = { apiKey: key, model, auto };
+  persistMuseAi();
+  renderMuseUi();
+  toast(auto ? `뮤즈 실시간 연결 저장 ✓ (${model})` : "키를 저장했어요 · 자동 응답은 꺼져 있어요");
+});
+$("#openaiClear").addEventListener("click", () => {
+  museAi = { apiKey:"", model: museAi.model, auto: museAi.auto };
+  try{ localStorage.removeItem(LS_OPENAI); }catch(e){}
+  const k = $("#openaiKey"); if(k) k.value = "";
+  renderMuseUi();
+  toast("OpenAI API 키를 지웠어요");
+});
+$("#openaiAuto").addEventListener("change", e => {
+  museAi.auto = !!e.target.checked;
+  persistMuseAi();
+  renderMuseUi();
+  toast(!museAi.apiKey ? "키를 저장하면 이 설정대로 동작해요" : (museAi.auto ? "뮤즈 자동 응답을 켰어요" : "뮤즈 자동 응답을 껐어요"));
+});
+$("#openaiModel").addEventListener("change", e => {
+  if(!museAi.apiKey) return;   // 키를 저장할 때 모델도 함께 저장된다
+  museAi.model = e.target.value || "gpt-4o-mini";
+  persistMuseAi();
+  renderMuseUi();
+  toast(`뮤즈 모델을 ${museAi.model}(으)로 바꿨어요`);
+});
+$("#openaiTest").addEventListener("click", async () => {
+  const key = (($("#openaiKey").value || "").trim()) || museAi.apiKey;
+  const st = $("#openaiStatus");
+  if(!key){ st.className = "status-line err"; st.textContent = "확인할 OpenAI API 키가 없어요. 키를 넣어 주세요."; return; }
+  st.className = "status-line"; st.textContent = "OpenAI에 키를 확인하는 중…";
+  try{
+    const res = await fetch("https://api.openai.com/v1/models", { headers:{ "Authorization":"Bearer " + key } });
+    let j = null; try{ j = await res.json(); }catch(_){}
+    if(res.ok){
+      st.className = "status-line ok";
+      st.textContent = "키 확인 성공 ✓ — 이 키로 뮤즈가 답할 수 있어요. [키 저장]을 눌러 저장해 주세요.";
+      toast("OpenAI 키 확인 성공 ✨");
+    }else{
+      const msg = openAiErrorText(res.status, j);
+      st.className = "status-line err"; st.textContent = msg;
+      toast("키 확인 실패 — " + msg);
+    }
+  }catch(err){
+    st.className = "status-line err";
+    st.textContent = "OpenAI에 연결하지 못했어요 — 인터넷 연결을 확인해 주세요.";
+  }
+});
+
 /* 9) 시작 */
 function init(){
   loadLocal();
@@ -1956,6 +2306,7 @@ function init(){
   renderMessages();
   renderTodos();
   renderFloor();
+  renderMuseUi();
   $("#senderRow").dataset.sender = "ceo";
   updateSendState();
 
